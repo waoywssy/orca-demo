@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080605">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="《三國演義》主題的古風沉浸頁面：謀（六計）、陰（三樁暗事）、勢（184—280 年時間軸）與開篇詞。">
+<title>三國演義 · 謀與陰</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#080605;
+  --ink2:#100b08;
+  --ink3:#191210;
+  --paper:#d9ccb0;
+  --paper-dim:#9b8e75;
+  --cinnabar:#b3261e;
+  --cinnabar-b:#dc3f26;
+  --gold:#b08d4f;
+  --gold-dim:#6d5630;
+  --line:rgba(176,141,79,.2);
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);
+  color:var(--paper);
+  font-family:var(--serif);
+  font-weight:300;
+  line-height:1.9;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:900;pointer-events:none;
+  opacity:.055;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+::selection{background:var(--cinnabar);color:#fff}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;height:100svh;min-height:620px;overflow:hidden;
+  background:
+    radial-gradient(120% 80% at 78% 18%, #2a1610 0%, transparent 55%),
+    radial-gradient(90% 70% at 20% 100%, #150d0a 0%, transparent 60%),
+    linear-gradient(#0b0807,#080605);
+}
+#ash{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.sun{
+  position:absolute;left:70%;top:16%;width:min(34vw,420px);aspect-ratio:1;border-radius:50%;
+  transform:translate(-50%,-50%);z-index:1;
+  background:radial-gradient(circle at 50% 50%, rgba(196,58,32,.55), rgba(150,32,18,.22) 55%, transparent 72%);
+  filter:blur(14px);animation:breathe 11s ease-in-out infinite;
+}
+@keyframes breathe{50%{opacity:.62;transform:translate(-50%,-50%) scale(1.07)}}
+.mount{position:absolute;left:0;right:0;bottom:0;width:100%;height:64%;z-index:2;pointer-events:none}
+.mount svg{width:100%;height:100%;display:block}
+.smoke{
+  position:absolute;z-index:2;width:70vw;height:70vw;border-radius:50%;filter:blur(70px);
+  background:radial-gradient(circle,rgba(120,60,30,.16),transparent 68%);pointer-events:none;
+}
+.smoke.a{left:-18vw;top:6%;animation:drift 28s ease-in-out infinite}
+.smoke.b{right:-20vw;bottom:-14vw;background:radial-gradient(circle,rgba(150,40,26,.14),transparent 68%);animation:drift 36s ease-in-out infinite reverse}
+@keyframes drift{50%{transform:translate(6vw,-4vh) scale(1.15)}}
+
+.hero-inner{
+  position:absolute;inset:0;z-index:4;
+  display:flex;align-items:center;justify-content:center;gap:clamp(18px,5vw,72px);
+  padding:0 clamp(20px,6vw,90px);
+}
+.vtitle{
+  writing-mode:vertical-rl;text-orientation:upright;
+  font-size:clamp(56px,12.5vh,140px);
+  font-weight:900;letter-spacing:.12em;line-height:1.05;
+  color:#e7dcc6;
+  text-shadow:0 0 42px rgba(200,60,30,.32), 0 6px 30px #000;
+  animation:riseIn 1.9s cubic-bezier(.19,.9,.2,1) both;
+}
+.vtitle em{font-style:normal;color:var(--cinnabar-b);text-shadow:0 0 40px rgba(220,63,38,.6)}
+.vsub{
+  writing-mode:vertical-rl;text-orientation:upright;
+  font-size:clamp(12px,1.5vh,15px);letter-spacing:.55em;color:var(--paper-dim);
+  border-right:1px solid var(--line);padding-right:clamp(10px,2vw,22px);
+  animation:riseIn 1.9s .35s cubic-bezier(.19,.9,.2,1) both;
+}
+@keyframes riseIn{from{opacity:0;transform:translateY(46px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+.seal{
+  width:clamp(58px,8vh,84px);aspect-ratio:1;border:2px solid var(--cinnabar);
+  border-radius:3px;display:grid;place-items:center;
+  writing-mode:vertical-rl;font-size:clamp(15px,2.2vh,21px);font-weight:600;
+  letter-spacing:.16em;color:var(--cinnabar-b);
+  box-shadow:inset 0 0 22px rgba(179,38,30,.28);transform:rotate(-3deg);
+  animation:riseIn 1.9s .6s cubic-bezier(.19,.9,.2,1) both;
+}
+.scroll-hint{
+  position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:5;
+  font-size:11px;letter-spacing:.7em;color:var(--gold);opacity:.6;
+  animation:bob 2.6s ease-in-out infinite;
+}
+@keyframes bob{50%{transform:translate(-50%,8px);opacity:.95}}
+
+/* ============ LAYOUT ============ */
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+section{position:relative}
+
+/* chapter head */
+.chapter{padding:clamp(80px,12vh,150px) 0}
+.ch-head{display:flex;align-items:flex-end;gap:clamp(14px,2.4vw,26px);margin-bottom:clamp(38px,6vh,64px)}
+.ch-num{
+  font-size:12px;letter-spacing:.4em;color:var(--cinnabar-b);border:1px solid rgba(179,38,30,.5);
+  padding:3px 6px 3px 10px;border-radius:2px;margin-bottom:14px;
+}
+.ch-head h2{
+  font-size:clamp(46px,8vw,88px);font-weight:900;line-height:1;letter-spacing:.08em;
+  color:#e7dcc6;
+}
+.ch-sub{font-size:13px;letter-spacing:.42em;color:var(--paper-dim);margin-bottom:16px;padding-left:4px}
+.ch-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);margin-bottom:22px}
+.lead{
+  max-width:62ch;color:#b8ab92;font-size:clamp(14px,1.15vw,16.5px);
+  line-height:2.15;letter-spacing:.04em;margin-bottom:clamp(36px,6vh,60px);
+}
+.lead b{color:var(--cinnabar-b);font-weight:400}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1.05s cubic-bezier(.2,.7,.2,1),transform 1.05s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ============ 序 ============ */
+.opening{
+  padding:clamp(70px,11vh,130px) 0 clamp(50px,8vh,90px);
+  border-top:1px solid rgba(176,141,79,.13);
+  text-align:center;position:relative;overflow:hidden;
+}
+.opening::before{
+  content:"勢";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font-size:min(70vw,720px);font-weight:900;color:#fff;opacity:.017;line-height:1;pointer-events:none;
+}
+.opening p{
+  position:relative;font-size:clamp(21px,3.1vw,40px);font-weight:400;letter-spacing:.14em;
+  line-height:2;color:#ded2b8;
+}
+.opening p span{color:var(--cinnabar-b)}
+.opening small{
+  display:block;margin-top:34px;font-size:12px;letter-spacing:.55em;color:var(--gold-dim);
+}
+
+/* ============ 謀 cards ============ */
+.ji-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.ji{
+  position:relative;height:330px;background:linear-gradient(160deg,#161009,#0c0806);
+  overflow:hidden;cursor:pointer;
+  transition:background .6s;
+}
+.ji::after{
+  content:"";position:absolute;left:0;top:0;width:2px;height:100%;
+  background:var(--cinnabar);transform:scaleY(0);transform-origin:top;
+  transition:transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.ji:hover::after,.ji.on::after{transform:scaleY(1)}
+.ji-face{position:absolute;inset:0;padding:clamp(22px,2.6vw,32px);transition:opacity .55s,transform .65s cubic-bezier(.2,.7,.2,1)}
+.ji-front{display:flex;flex-direction:column;justify-content:space-between}
+.ji-ghost{
+  position:absolute;right:-10px;bottom:-34px;font-size:180px;font-weight:900;line-height:.8;
+  color:#fff;opacity:.032;pointer-events:none;transition:transform 1.2s ease,opacity .8s;
+}
+.ji:hover .ji-ghost{transform:rotate(-6deg) scale(1.08);opacity:.055}
+.ji-idx{font-size:11px;letter-spacing:.4em;color:var(--gold-dim)}
+.ji-front h3{font-size:clamp(26px,2.9vw,34px);font-weight:600;letter-spacing:.14em;color:#e7dcc6}
+.ji-line{margin-top:10px;font-size:13px;letter-spacing:.22em;color:var(--paper-dim)}
+.ji-back{
+  opacity:0;transform:translateY(14px);pointer-events:none;
+  display:flex;flex-direction:column;gap:12px;
+}
+.ji:hover .ji-front,.ji.on .ji-front{opacity:0;transform:translateY(-14px)}
+.ji:hover .ji-back,.ji.on .ji-back{opacity:1;transform:none}
+.ji-back h4{font-size:19px;font-weight:600;letter-spacing:.2em;color:var(--cinnabar-b)}
+.ji-back dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:12.5px;letter-spacing:.08em}
+.ji-back dt{color:var(--gold-dim);white-space:nowrap}
+.ji-back dd{color:#c3b69c}
+.ji-note{font-size:12.5px;line-height:1.95;color:#8f8269;letter-spacing:.05em}
+.ji-tag{
+  margin-top:auto;font-size:10.5px;letter-spacing:.34em;color:var(--gold-dim);
+  border-top:1px solid rgba(176,141,79,.16);padding-top:10px;
+}
+
+/* ============ 陰 ============ */
+.yin{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(75% 60% at 50% 0%, rgba(120,20,14,.34), transparent 70%),
+    linear-gradient(#0a0505,#070403);
+  border-top:1px solid rgba(179,38,30,.25);
+  border-bottom:1px solid rgba(179,38,30,.25);
+}
+.yin::before{
+  content:"陰";position:absolute;right:-6%;top:50%;transform:translateY(-50%);
+  font-size:min(78vw,820px);font-weight:900;line-height:.8;
+  color:#c0392b;opacity:.035;pointer-events:none;
+}
+.yin .ch-head h2{color:#e2d3c4}
+.yin .lead{color:#9c8f7d}
+.yin-list{display:flex;flex-direction:column;gap:clamp(30px,5vh,54px);max-width:880px}
+.yin-item{
+  position:relative;padding-left:clamp(20px,3vw,42px);
+  border-left:1px solid rgba(179,38,30,.35);
+}
+.yin-item::before{
+  content:"";position:absolute;left:-3.5px;top:14px;width:6px;height:6px;
+  background:var(--cinnabar-b);border-radius:50%;box-shadow:0 0 14px var(--cinnabar-b);
+}
+.yin-item h3{
+  font-size:clamp(22px,2.6vw,30px);font-weight:600;letter-spacing:.1em;color:#d8cbb6;
+  margin-bottom:6px;
+}
+.yin-item h3 small{display:block;font-size:11px;letter-spacing:.42em;color:var(--cinnabar);font-weight:400;margin-bottom:10px}
+.yin-item p{font-size:clamp(13.5px,1.1vw,15.5px);line-height:2.1;color:#8d8070;letter-spacing:.04em;max-width:60ch}
+.yin-item p q{color:#c2b49b;font-style:normal}
+.yin-item p q::before{content:"「"} .yin-item p q::after{content:"」"}
+.yin-verdict{
+  margin-top:clamp(40px,7vh,70px);padding-left:clamp(20px,3vw,44px);
+  font-size:clamp(18px,2.2vw,26px);letter-spacing:.16em;color:#b3261e;font-weight:600;
+}
+
+/* ============ 勢 ============ */
+.shi{padding:clamp(80px,12vh,150px) 0}
+.timeline{--rail:clamp(18px,3vw,44px);--pad:clamp(54px,9vw,120px);position:relative;list-style:none;padding-left:var(--pad)}
+.timeline::before{
+  content:"";position:absolute;left:var(--rail);top:8px;bottom:8px;width:1px;
+  background:linear-gradient(#b3261e,#6d5630 55%,rgba(109,86,48,.1));
+}
+.tl{position:relative;padding:0 0 clamp(46px,7vh,76px)}
+.tl-dot{
+  position:absolute;left:calc(var(--rail) - var(--pad) - 4px);top:22px;
+  width:9px;height:9px;border-radius:50%;background:var(--ink);
+  border:1px solid var(--cinnabar);transition:background .5s,box-shadow .5s;
+}
+.tl.in .tl-dot{background:var(--cinnabar-b);box-shadow:0 0 18px var(--cinnabar)}
+.tl-year{
+  display:block;font-size:clamp(38px,6vw,74px);font-weight:900;line-height:1;letter-spacing:.02em;
+  color:transparent;-webkit-text-stroke:1px rgba(176,141,79,.42);
+  transition:-webkit-text-stroke .8s,color .8s;
+}
+.tl.in .tl-year{-webkit-text-stroke:1px rgba(179,38,30,.6)}
+.tl h3{font-size:clamp(19px,2.2vw,26px);font-weight:600;letter-spacing:.2em;color:#ded2b8;margin:8px 0 8px}
+.tl p{font-size:clamp(13px,1.05vw,15px);color:#8d8070;letter-spacing:.06em;line-height:2;max-width:52ch}
+.tl:hover .tl-year{color:rgba(179,38,30,.18)}
+
+/* ============ 終 ============ */
+.final{
+  position:relative;overflow:hidden;text-align:center;
+  padding:clamp(90px,15vh,180px) 0 clamp(80px,12vh,140px);
+  border-top:1px solid rgba(176,141,79,.14);
+  background:radial-gradient(70% 55% at 50% 40%, rgba(60,26,16,.5), transparent 72%);
+}
+.poem{display:inline-block;text-align:left;position:relative}
+.poem p{
+  writing-mode:vertical-rl;text-orientation:upright;
+  font-size:clamp(15px,2vw,25px);letter-spacing:.42em;line-height:2.5;color:#cfc2a8;
+  margin:0 auto;max-height:min(56vh,520px);
+}
+.poem em{font-style:normal;color:var(--cinnabar-b)}
+.final-line{
+  margin-top:clamp(46px,8vh,80px);font-size:clamp(17px,2.1vw,26px);
+  letter-spacing:.34em;color:#9b8e75;
+}
+.final-line b{color:#e2d3c4;font-weight:600}
+.big-seal{
+  margin:clamp(40px,7vh,64px) auto 0;width:clamp(88px,12vh,124px);aspect-ratio:1;
+  border:3px solid var(--cinnabar);border-radius:4px;display:grid;place-items:center;
+  font-size:clamp(20px,3vh,30px);font-weight:900;letter-spacing:.1em;color:var(--cinnabar-b);
+  writing-mode:vertical-rl;line-height:1.15;padding:10px;
+  box-shadow:inset 0 0 30px rgba(179,38,30,.3), 0 0 40px rgba(179,38,30,.12);
+  transform:rotate(-4deg);opacity:.92;
+}
+footer{
+  text-align:center;padding:34px 20px 46px;font-size:11px;letter-spacing:.4em;
+  color:#4d4335;border-top:1px solid rgba(176,141,79,.1);
+}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;right:clamp(12px,2vw,26px);top:50%;transform:translateY(-50%);z-index:200;
+  display:flex;flex-direction:column;gap:20px;
+}
+.nav a{
+  display:flex;align-items:center;gap:10px;justify-content:flex-end;
+  text-decoration:none;color:var(--gold-dim);font-size:12px;letter-spacing:.3em;
+  transition:color .4s;
+}
+.nav a span{opacity:0;transform:translateX(6px);transition:.4s;white-space:nowrap}
+.nav a::after{content:"";width:14px;height:1px;background:currentColor;transition:width .4s}
+.nav a:hover,.nav a.act{color:var(--cinnabar-b)}
+.nav a:hover span{opacity:1;transform:none}
+.nav a.act::after{width:26px}
+
+@media (max-width:720px){
+  .nav{display:none}
+  .hero-inner{gap:14px}
+  .ji{height:300px}
+  .ji-back{font-size:12px}
+  .timeline{--rail:14px;--pad:48px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<canvas id="ash" aria-hidden="true"></canvas>
+
+<nav class="nav" id="nav" aria-label="章節導航">
+  <a href="#opening"><span>開篇</span></a>
+  <a href="#mou"><span>謀</span></a>
+  <a href="#yin"><span>陰</span></a>
+  <a href="#shi"><span>勢</span></a>
+  <a href="#final"><span>終</span></a>
+</nav>
+
+<header class="hero">
+  <div class="sun"></div>
+  <div class="smoke a"></div>
+  <div class="smoke b"></div>
+  <div class="mount">
+    <svg viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="mf" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#241a14"/><stop offset="1" stop-color="#0d0907" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="mm" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#180f0b"/><stop offset="1" stop-color="#080605"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#mf)" opacity=".85" d="M0,420 L110,352 L190,388 L286,296 L362,338 L470,246 L556,300 L660,226 L762,288 L880,238 L982,308 L1082,266 L1200,330 L1300,288 L1440,352 L1440,600 L0,600 Z"/>
+      <path fill="url(#mm)" d="M0,500 L100,438 L182,470 L262,398 L342,450 L442,378 L542,430 L642,358 L742,420 L842,368 L942,430 L1042,388 L1142,450 L1242,408 L1342,460 L1440,418 L1440,600 L0,600 Z"/>
+      <path fill="#060404" d="M0,562 L140,508 L240,546 L360,488 L462,540 L582,498 L702,552 L822,504 L942,556 L1062,514 L1182,562 L1302,518 L1440,566 L1440,600 L0,600 Z"/>
+    </svg>
+  </div>
+  <div class="smoke" style="left:40%;bottom:-30%;width:90vw;height:50vw;background:radial-gradient(circle,rgba(30,18,12,.6),transparent 70%);z-index:2"></div>
+
+  <div class="hero-inner">
+    <div class="seal">漢</div>
+    <h1 class="vtitle">三國<em>演</em>義</h1>
+    <p class="vsub">滾滾長江東逝水　浪花淘盡英雄</p>
+  </div>
+  <div class="scroll-hint">卷</div>
+</header>
+
+<section class="opening" id="opening">
+  <div class="wrap">
+    <p class="rv">話說天下大勢，<span>分久必合，合久必分</span></p>
+    <small class="rv">—— 第一回 · 宴桃園豪傑三結義</small>
+  </div>
+</section>
+
+<!-- 謀 -->
+<section class="chapter" id="mou">
+  <div class="wrap">
+    <div class="ch-head rv">
+      <span class="ch-num">壹</span>
+      <h2>謀</h2>
+      <span class="ch-sub">上兵伐謀</span>
+      <span class="ch-rule"></span>
+    </div>
+    <p class="lead rv">
+      三國之爭，刀兵只是末端。<b>真正殺人的是算計</b>——
+      一封信、一個謊、一場酒宴、一個女人的眼淚，足以讓十萬甲士屍橫江岸。
+      千軍易得，一計難求。
+    </p>
+
+    <div class="ji-grid">
+      <article class="ji rv">
+        <div class="ji-face ji-front">
+          <span class="ji-idx">計一</span>
+          <span class="ji-ghost">計</span>
+          <div><h3>連環計</h3><p class="ji-line">以一女亂兩雄</p></div>
+        </div>
+        <div class="ji-face ji-back">
+          <h4>連環計</h4>
+          <dl><dt>施計</dt><dd>王允 · 貂蟬</dd><dt>所破</dt><dd>董卓 呂布</dd></dl>
+          <p class="ji-note">先許呂布，再獻董卓。一女侍二夫，父子生嫌隙。鳳儀亭上一聲「將軍救我」，權傾天下者死於義子之戟。</p>
+          <span class="ji-tag">出自 第八 · 第九回</span>
+        </div>
+      </article>
+
+      <article class="ji rv">
+        <div class="ji-face ji-front">
+          <span class="ji-idx">計二</span>
+          <span class="ji-ghost">虛</span>
+          <div><h3>空城計</h3><p class="ji-line">虛者實之，實者虛之</p></div>
+        </div>
+        <div class="ji-face ji-back">
+          <h4>空城計</h4>
+          <dl><dt>施計</dt><dd>諸葛亮</dd><dt>所破</dt><dd>司馬懿 十五萬</dd></dl>
+          <p class="ji-note">城門大開，焚香操琴。司馬懿聞琴聲不亂，疑有伏兵，引軍退去。此計賭的不是兵，是對手的腦子。</p>
+          <span class="ji-tag">出自 第九十五回</span>
+        </div>
+      </article>
+
+      <article class="ji rv">
+        <div class="ji-face ji-front">
+          <span class="ji-idx">計三</span>
+          <span class="ji-ghost">間</span>
+          <div><h3>反間計</h3><p class="ji-line">借敵之手，除敵之臂</p></div>
+        </div>
+        <div class="ji-face ji-back">
+          <h4>反間計</h4>
+          <dl><dt>施計</dt><dd>周瑜 · 蔣幹</dd><dt>所殺</dt><dd>蔡瑁 張允</dd></dl>
+          <p class="ji-note">一封偽書置於案上，假作醉臥。蔣幹盜書而歸，曹操怒斬水軍都督，江上無人再識水戰。</p>
+          <span class="ji-tag">出自 第四十五回</span>
+        </div>
+      </article>
+
+      <article class="ji rv">
+        <div class="ji-face ji-front">
+          <span class="ji-idx">計四</span>
+          <span class="ji-ghost">刀</span>
+          <div><h3>借刀殺人</h3><p class="ji-line">不污己刃</p></div>
+        </div>
+        <div class="ji-face ji-back">
+          <h4>借刀殺人</h4>
+          <dl><dt>施計</dt><dd>曹操</dd><dt>所殺</dt><dd>禰衡</dd></dl>
+          <p class="ji-note">禰衡裸身擊鼓，辱遍群臣。曹操不殺，只遣他出使荊州——怒氣借黃祖的刀發作，血卻不沾自己的手。</p>
+          <span class="ji-tag">出自 第二十三回</span>
+        </div>
+      </article>
+
+      <article class="ji rv">
+        <div class="ji-face ji-front">
+          <span class="ji-idx">計五</span>
+          <span class="ji-ghost">苦</span>
+          <div><h3>苦肉計</h3><p class="ji-line">自傷以取信</p></div>
+        </div>
+        <div class="ji-face ji-back">
+          <h4>苦肉計</h4>
+          <dl><dt>施計</dt><dd>黃蓋</dd><dt>成於</dt><dd>赤壁火攻</dd></dl>
+          <p class="ji-note">軍前受杖，皮開肉綻；闞澤獻詐降書。挨的那百杖，換來東風夜裡一把火，換來八十三萬人馬盡成灰。</p>
+          <span class="ji-tag">出自 第四十六 · 第四十七回</span>
+        </div>
+      </article>
+
+      <article class="ji rv">
+        <div class="ji-face ji-front">
+          <span class="ji-idx">計六</span>
+          <span class="ji-ghost">連</span>
+          <div><h3>連環 · 火攻</h3><p class="ji-line">計中更有計</p></div>
+        </div>
+        <div class="ji-face ji-back">
+          <h4>連環 · 火攻</h4>
+          <dl><dt>施計</dt><dd>龐統 · 周瑜</dd><dt>所焚</dt><dd>曹軍樓船</dd></dl>
+          <p class="ji-note">龐統獻連環，使船首尾相連以穩北兵；曹操大喜。他穩住的是船，也是自己的退路——一把火，連船連人，連同統一天下的野心。</p>
+          <span class="ji-tag">出自 第四十七回</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 陰 -->
+<section class="chapter yin" id="yin">
+  <div class="wrap">
+    <div class="ch-head rv">
+      <span class="ch-num">貳</span>
+      <h2>陰</h2>
+      <span class="ch-sub">人心之暗</span>
+      <span class="ch-rule"></span>
+    </div>
+    <p class="lead rv">
+      謀是明處的棋，陰是暗處的刀。有人在帳中談笑，有人在同一夜裡，
+      把恩人、舊主、病榻上的同僚一併抹去。<b>亂世裡，最鋒利的兵器是人心的背面。</b>
+    </p>
+
+    <div class="yin-list">
+      <div class="yin-item rv">
+        <h3><small>中平六年 · 成皋</small>寧教我負天下人</h3>
+        <p>曹操避禍，投宿父執呂伯奢。主人殺豬沽酒，家人磨刀霍霍。曹操聞聲，疑其圖己，拔劍盡殺八口。及見縛豬待殺，方知錯殺。出逃途中，又殺買酒歸來的老者。陳宮問何故，答曰：<q>寧教我負天下人，休教天下人負我。</q>陳宮當夜棄他而去。</p>
+      </div>
+
+      <div class="yin-item rv">
+        <h3><small>建安二年 · 許都</small>夢中殺人</h3>
+        <p>曹操常言：<q>吾夢中好殺人，凡吾睡著，汝等切勿近前。</q>一日晝寢，被落於地，近侍取被覆之，曹操躍起，拔劍斬之，復上床酣睡。醒後佯驚：<q>何人殺吾近侍？</q>眾以實對，乃痛哭，命厚葬之。自此左右無敢近者。</p>
+      </div>
+
+      <div class="yin-item rv">
+        <h3><small>正始十年 · 洛陽</small>詐病賺曹爽</h3>
+        <p>司馬懿稱病居家，見客時令婢扶持，粥流沾襟，言「死在旦夕」。曹爽遣李勝探之，勝歸報：<q>司馬公屍居餘氣，不足慮也。</q>曹爽遂不復設備。數十日後，司馬懿據武庫、閉城門，一舉誅曹爽及其黨羽三族，天下易主。裝病的人，比裝病的時間更有耐心。</p>
+      </div>
+    </div>
+
+    <p class="yin-verdict rv">陰者不喧。刀落之前，無人知其已在刀下。</p>
+  </div>
+</section>
+
+<!-- 勢 -->
+<section class="shi" id="shi">
+  <div class="wrap">
+    <div class="ch-head rv">
+      <span class="ch-num">叁</span>
+      <h2>勢</h2>
+      <span class="ch-sub">天下大勢</span>
+      <span class="ch-rule"></span>
+    </div>
+    <p class="lead rv">
+      從黃巾席捲九州，到金陵王氣散盡，不過百年。<b>千百萬人、千百次算計，
+      最後也不過是史書上的八個字</b>——三家歸晉，天下復合。
+    </p>
+
+    <ol class="timeline">
+      <li class="tl rv"><span class="tl-dot"></span><span class="tl-year">184</span>
+        <h3>黃巾之亂</h3><p>蒼天已死，黃天當立。八州並起，州郡望風而降。漢室自此再未站直過。</p></li>
+      <li class="tl rv"><span class="tl-dot"></span><span class="tl-year">190</span>
+        <h3>十八路諸侯討董</h3><p>會盟於酸棗，歃血於壇前。盟約猶在耳，各懷異心；先鋒未至虎牢，諸侯已爭地盤。</p></li>
+      <li class="tl rv"><span class="tl-dot"></span><span class="tl-year">200</span>
+        <h3>官渡之戰</h3><p>袁紹擁河北四州，甲士十萬；曹操兵不滿萬，糧僅數日。一夜火燒烏巢，北方易主。</p></li>
+      <li class="tl rv"><span class="tl-dot"></span><span class="tl-year">208</span>
+        <h3>赤壁之戰</h3><p>東風一夜，樓船盡焚，火光映天，江水如沸。八十萬大軍的雄心，燒成江面上的一片灰。</p></li>
+      <li class="tl rv"><span class="tl-dot"></span><span class="tl-year">220</span>
+        <h3>三國鼎立</h3><p>魏據中原，蜀守劍閣，吳憑長江。謀者已老，勇者已死，天下三分，各守其土。</p></li>
+      <li class="tl rv"><span class="tl-dot"></span><span class="tl-year">280</span>
+        <h3>三家歸晉</h3><p>王濬樓船下益州，金陵王氣黯然收。分裂百年的山河，重新合為一統。</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 終 -->
+<section class="final" id="final">
+  <div class="wrap">
+    <div class="poem rv">
+      <p>
+        滾滾長江東逝水，浪花淘盡英雄。<br>
+        是非成敗轉頭空。<br>
+        <em>青山依舊在，幾度夕陽紅。</em><br>
+        白髮漁樵江渚上，慣看秋月春風。<br>
+        一壺濁酒喜相逢。<br>
+        古今多少事，都付笑談中。
+      </p>
+    </div>
+    <p class="final-line rv">天下大勢，<b>分久必合，合久必分</b></p>
+    <div class="big-seal rv">三國演義</div>
+  </div>
+</section>
+
+<footer>滾滾長江東逝水 · 三國演義開篇詞 · 楊慎《臨江仙》</footer>
+
+<script>
+(function(){
+  /* ---------- 香灰 / 飛燼 ---------- */
+  var cv = document.getElementById('ash');
+  var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var parts = [], raf = null, alive = true, t = 0;
+
+  function resize(){
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function spawn(init){
+    return {
+      x: Math.random() * W,
+      y: init ? Math.random() * H : H + 12,
+      r: Math.random() * 1.9 + 0.5,
+      vy: -(Math.random() * 0.42 + 0.12),
+      vx: (Math.random() - 0.5) * 0.22,
+      a: Math.random() * 0.55 + 0.15,
+      ph: Math.random() * 6.283,
+      warm: Math.random() > 0.34
+    };
+  }
+  function build(){
+    parts = [];
+    var n = Math.min(90, Math.round(W / 15));
+    for (var i = 0; i < n; i++) parts.push(spawn(true));
+  }
+  function frame(){
+    if (!alive) { raf = null; return; }
+    t += 0.016;
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    for (var i = 0; i < parts.length; i++){
+      var p = parts[i];
+      p.y += p.vy;
+      p.x += p.vx + Math.sin(t * 0.7 + p.ph) * 0.28;
+      var k = Math.min(1, p.a * (1 + Math.sin(t * 1.7 + p.ph) * 0.35));
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, 6.284);
+      ctx.fillStyle = p.warm
+        ? 'rgba(219,116,44,' + (k * 0.9) + ')'
+        : 'rgba(158,146,132,' + (k * 0.42) + ')';
+      ctx.fill();
+      if (p.y < -14 || p.x < -30 || p.x > W + 30) parts[i] = spawn(false);
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  resize(); build();
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) frame();
+  window.addEventListener('resize', function(){ resize(); build(); });
+
+  /* 捲動離開首屏就停掉粒子，省電 */
+  new IntersectionObserver(function(es){
+    alive = es[0].isIntersecting;
+    if (alive && !raf && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) frame();
+  }, { threshold: 0 }).observe(document.querySelector('.hero'));
+
+  /* ---------- 進場 ---------- */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv').forEach(function(el, i){
+    el.style.transitionDelay = (i % 6) * 70 + 'ms';
+    io.observe(el);
+  });
+
+  /* ---------- 計卡：手機點一下 ---------- */
+  document.querySelectorAll('.ji').forEach(function(el){
+    el.addEventListener('click', function(){
+      var was = el.classList.contains('on');
+      document.querySelectorAll('.ji.on').forEach(function(o){ o.classList.remove('on'); });
+      if (!was) el.classList.add('on');
+    });
+  });
+
+  /* ---------- 右側導航高亮 ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var targets = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var navIO = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (!e.isIntersecting) return;
+      var idx = targets.indexOf(e.target);
+      if (idx < 0) return;
+      links.forEach(function(l){ l.classList.remove('act'); });
+      links[idx].classList.add('act');
+    });
+  }, { threshold: 0, rootMargin: '-45% 0px -45% 0px' });
+  targets.forEach(function(sec){ if (sec) navIO.observe(sec); });
+})();
+</script>
+</body>
+</html>
