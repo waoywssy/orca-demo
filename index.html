@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0908" />
+  <title>中国古典四大名著 · 典籍画卷</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --ink: #0b0908;
+      --ink-card: rgba(22, 18, 16, 0.86);
+      --paper: #ebe2cf;
+      --muted: #a99d88;
+      --gold: #c7a15a;
+      --cinnabar: #b23225;
+      --line: rgba(199, 161, 90, 0.22);
+      --serif: "Noto Serif SC", "Songti SC", "STSong", serif;
+      --calligraphy: "Ma Shan Zheng", "Kaiti SC", "STKaiti", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(178, 50, 37, 0.14), transparent 55%),
+        radial-gradient(ellipse at 85% 90%, rgba(199, 161, 90, 0.08), transparent 45%),
+        var(--ink);
+      color: var(--paper);
+      font-family: var(--serif);
+      line-height: 1.75;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      width: min(1160px, 92vw);
+      margin: 0 auto;
+      padding: clamp(48px, 7vh, 84px) 0 64px;
+      flex: 1;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: clamp(40px, 6vh, 64px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      letter-spacing: 0.36em;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--cinnabar);
+    }
+
+    h1 {
+      font-family: var(--calligraphy);
+      font-weight: 400;
+      font-size: clamp(44px, 7vw, 84px);
+      letter-spacing: 0.12em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .lead {
+      max-width: 620px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 14px;
+      letter-spacing: 0.12em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 28px 24px 24px;
+      background: var(--ink-card);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-4px);
+      border-color: var(--accent, var(--gold));
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      outline: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .index {
+      font-size: 12px;
+      letter-spacing: 0.28em;
+      color: var(--muted);
+    }
+
+    .seal {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--accent, var(--cinnabar));
+      color: var(--accent, var(--cinnabar));
+      font-family: var(--calligraphy);
+      font-size: 18px;
+      transform: rotate(-4deg);
+    }
+
+    .card h2 {
+      font-family: var(--calligraphy);
+      font-weight: 400;
+      font-size: 34px;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      color: var(--accent, var(--gold));
+      margin-bottom: 14px;
+    }
+
+    .desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      flex: 1;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      color: var(--paper);
+      border-top: 1px solid rgba(235, 226, 207, 0.1);
+      padding-top: 14px;
+    }
+
+    .cta span {
+      transition: transform 0.25s ease;
+    }
+
+    .card:hover .cta span {
+      transform: translateX(4px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 16px 32px;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      color: rgba(169, 157, 136, 0.65);
+      border-top: 1px solid rgba(235, 226, 207, 0.08);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="header">
+      <div class="eyebrow">ORCA DEMO · 四卷合璧</div>
+      <h1>四大名著</h1>
+      <p class="lead">水泊忠义、三国谋阴、西行九九八十一难、太虚红楼一梦——四座独立织就的中国古风互动网页，于此汇聚成卷。</p>
+    </header>
+
+    <section class="grid" aria-label="四大名著专题列表">
+      <a class="card" href="pages/three-kingdoms/index.html" style="--accent: #dc3f26;">
+        <div class="card-top">
+          <span class="index">卷壹 · 权谋</span>
+          <span class="seal" aria-hidden="true">謀</span>
+        </div>
+        <h2>三國演義</h2>
+        <div class="subtitle">謀與陰</div>
+        <p class="desc">黑底朱日、香灰火星与竖排汉印；悬停翻转六大奇谋，直面血黑底色下的三国权术与 184—280 赤色时间轴。</p>
+        <div class="cta">展卷入局 <span aria-hidden="true">→</span></div>
+      </a>
+
+      <a class="card" href="pages/water-margin/index.html" style="--accent: #c9a56b;">
+        <div class="card-top">
+          <span class="index">卷贰 · 豪侠</span>
+          <span class="seal" aria-hidden="true">義</span>
+        </div>
+        <h2>水泊梁山</h2>
+        <div class="subtitle">一百零八将</div>
+        <p class="desc">水墨山岚、聚义厅忠义堂与天罡地煞星位列传，伴山风意境重温替天行道的江湖气象。</p>
+        <div class="cta">登临梁山 <span aria-hidden="true">→</span></div>
+      </a>
+
+      <a class="card" href="pages/journey-to-the-west/index.html" style="--accent: #e0a84b;">
+        <div class="card-top">
+          <span class="index">卷叁 · 西行</span>
+          <span class="seal" aria-hidden="true">西</span>
+        </div>
+        <h2>西游记</h2>
+        <div class="subtitle">九九八十一难</div>
+        <p class="desc">金火粒子书法、五众雷达图、随滚动西行的皮影八十一难难簿、火眼金睛识妖与终章封号牌。</p>
+        <div class="cta">踏上西途 <span aria-hidden="true">→</span></div>
+      </a>
+
+      <a class="card" href="pages/red-chamber/index.html" style="--accent: #b84a53;">
+        <div class="card-top">
+          <span class="index">卷肆 · 凄美</span>
+          <span class="seal" aria-hidden="true">夢</span>
+        </div>
+        <h2>紅樓夢</h2>
+        <div class="subtitle">太虛幻境</div>
+        <p class="desc">玄墨素宣与褪色残红，薄命司金陵十二钗判词画册、诗词墨迹笺注、落花飞雪与古琴拨弦。</p>
+        <div class="cta">步入幻境 <span aria-hidden="true">→</span></div>
+      </a>
+    </section>
+  </main>
+
+  <footer>中国古典四大名著互动页面合集 · 运行 <code>node index.js</code> 或直接打开页面均可浏览</footer>
+</body>
+</html>

@@ -1,0 +1,95 @@
+/* ============ 西游记 · 八十一难 ============ */
+.road{position:relative;height:780vh}
+.road .pin{display:flex;flex-direction:column;gap:clamp(8px,1.6vh,18px);padding:clamp(58px,8vh,84px) var(--pad) clamp(14px,2.4vh,28px)}
+.road .sec-head{flex:none;margin:0;padding:0}
+.road .sec-head .sec-no{left:-.06em;top:-.5em;font-size:clamp(5.5rem,13vw,10rem)}
+.road .sec-title{font-size:clamp(2.2rem,4.8vw,4.2rem)}
+.road .sec-en{margin-top:.3em}
+.road-hint{position:absolute;right:0;bottom:.4em;margin:0}
+.road-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:clamp(14px,2.4vw,36px)}
+
+/* ---- 西行场景 ---- */
+.journey{--sk1:#1b0d0b;--sk2:#6a2a14;--sun:#ffb85c;--mist:#d9893a;position:relative;min-height:0;overflow:hidden;isolation:isolate;border:1px solid var(--line-hi);
+  background:linear-gradient(180deg,var(--sk1) 0,var(--sk2) 68%,#0a0504 100%)}
+.journey::before{content:"";position:absolute;inset:8px;z-index:7;pointer-events:none;
+  background:
+    linear-gradient(var(--gold),var(--gold)) 0 0/22px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) 0 0/1px 22px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) 100% 0/22px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) 100% 0/1px 22px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) 0 100%/22px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) 0 100%/1px 22px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) 100% 100%/22px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) 100% 100%/1px 22px no-repeat}
+.journey::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(0,0,0,.55) 100%)}
+.jsun{position:absolute;left:80%;top:30%;z-index:0;width:min(22%,170px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 38% 34%,color-mix(in srgb,var(--sun) 40%,#fff),var(--sun) 46%,color-mix(in srgb,var(--sun) 66%,#3a1204));
+  box-shadow:0 0 24px 6px color-mix(in srgb,var(--sun) 34%,transparent)}
+.jsun::before{content:"";position:absolute;inset:-130%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--sun) 30%,transparent) 0,color-mix(in srgb,var(--sun) 11%,transparent) 34%,transparent 62%)}
+.jsun::after{content:"";position:absolute;inset:-17%;border-radius:50%;border:1px solid color-mix(in srgb,var(--sun) 55%,transparent)}
+.jl{position:absolute;left:0;bottom:0;height:100%;will-change:transform;pointer-events:none}
+.jl svg{display:block;height:100%}
+.jl-fog{z-index:4;mix-blend-mode:screen}
+.fogband{position:absolute;left:0;right:0;border-radius:50%;filter:blur(18px)}
+.traveler{position:absolute;z-index:5;left:26%;bottom:6%;width:min(62%,500px);transform:translateX(-46%);pointer-events:none}
+.traveler svg{display:block;width:100%;height:auto;overflow:visible}
+.fig{animation:bob .74s ease-in-out infinite;animation-delay:var(--ph,0s);animation-play-state:paused}
+.traveler.is-moving .fig{animation-play-state:running}
+@keyframes bob{50%{transform:translateY(-3.2px)}}
+.hud{position:absolute;z-index:8;left:clamp(16px,2.4vw,30px);top:clamp(14px,2.4vw,26px);pointer-events:none}
+.hud-stage{display:inline-block;padding:.25em .9em .25em .7em;border-left:2px solid var(--cinnabar-hot);background:rgba(5,4,5,.6);font-size:.8rem;letter-spacing:.5em;color:var(--gold-hi)}
+.hud-no{margin-top:.8em;font:400 clamp(1rem,1.7vw,1.4rem)/1 var(--f-brush);letter-spacing:.5em;color:var(--bone-dim)}
+.hud-name{font:400 clamp(2.4rem,5.4vw,4.8rem)/1.1 var(--f-brush);letter-spacing:.08em;color:var(--gold-hi);text-shadow:0 0 26px rgba(255,150,50,.6),0 3px 0 rgba(0,0,0,.7)}
+.hud.pop .hud-name,.hud.pop .hud-no{animation:hudPop .7s var(--ease) both}
+@keyframes hudPop{from{opacity:0;transform:translateY(14px);filter:blur(10px)}}
+.journey-hint{position:absolute;z-index:8;left:0;right:0;bottom:12px;text-align:center;font:italic 500 11px/1 var(--f-latin);letter-spacing:.5em;color:var(--bone-dim);opacity:.8}
+
+/* ---- 站点 ---- */
+.stn{position:absolute;width:0;display:flex;flex-direction:column;align-items:center;z-index:2}
+.stn .lb{writing-mode:vertical-rl;padding:.5em .3em;border:1px solid rgba(216,166,74,.3);background:rgba(5,4,5,.6);
+  font:400 clamp(14px,1.5vw,21px)/1.1 var(--f-brush);letter-spacing:.25em;color:var(--bone-faint);white-space:nowrap;transition:color .6s var(--ease),border-color .6s,box-shadow .6s,transform .6s var(--ease)}
+.stn .st{width:1px;height:var(--h,60px);background:linear-gradient(rgba(216,166,74,.5),transparent)}
+.stn .dm{width:11px;height:11px;margin-top:-5px;transform:rotate(45deg);border:1.5px solid var(--gold);background:#0a0504;transition:.5s var(--ease)}
+.stn.is-passed .lb{color:var(--gold-hi);border-color:var(--gold);box-shadow:0 0 18px rgba(255,170,70,.3)}
+.stn.is-passed .dm{background:var(--gold-hi);box-shadow:0 0 14px var(--gold)}
+.stn.is-now .lb{transform:scale(1.18);border-color:var(--cinnabar-hot);box-shadow:0 0 26px rgba(255,90,54,.55)}
+.lingshan{position:absolute;width:0;pointer-events:none;z-index:1}
+.jl .lingshan svg{position:absolute;left:-150px;bottom:0;width:300px;height:340px;display:block;overflow:visible}
+.journey.is-final .jsun{animation:finalSun 2.4s ease-in-out infinite}
+@keyframes finalSun{50%{transform:translate(-50%,-50%) scale(1.14)}}
+
+/* ---- 难簿 ---- */
+.ledger{display:flex;flex-direction:column;gap:clamp(8px,1.4vh,14px);min-height:0;padding:clamp(12px,1.8vh,20px);border:1px solid var(--line);background:linear-gradient(180deg,rgba(18,12,11,.92),rgba(8,6,6,.9))}
+.ledger-head{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:.6em;border-bottom:1px solid var(--line)}
+.ledger-head h3{font:400 clamp(1.4rem,2.2vw,1.9rem)/1 var(--f-brush);letter-spacing:.3em;color:var(--gold-hi)}
+.ledger-head p{font-size:.82rem;letter-spacing:.2em;color:var(--bone-dim)}
+.ledger-head b{margin:0 .2em;font:400 1.7rem/1 var(--f-brush);color:var(--gold-hi)}
+.grid81{flex:1;min-height:140px;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));gap:3px}
+.cell{appearance:none;position:relative;min-width:0;min-height:0;padding:0;border:1px solid rgba(216,166,74,.2);background:rgba(255,255,255,.015);cursor:pointer;transition:background .35s,border-color .35s,box-shadow .35s,transform .25s}
+.cell{display:grid;place-items:center}
+.cell i{font:italic 500 clamp(8px,.85vw,11px)/1 var(--f-latin);color:rgba(232,220,196,.42);pointer-events:none}
+.cell.is-done i{color:#2a1608}.cell.is-cur i{color:#fff}
+.cell:hover,.cell:focus-visible{border-color:var(--gold-hi);transform:scale(1.18);z-index:2;background:rgba(216,166,74,.3)}
+.cell.is-done{border-color:rgba(255,230,166,.55);background:linear-gradient(135deg,rgba(236,201,128,.82),rgba(112,72,24,.8))}
+.cell.is-cur{border-color:#fff;background:var(--cinnabar-hot);box-shadow:0 0 14px var(--cinnabar-hot),0 0 28px rgba(255,138,43,.6);animation:cellPulse 1.1s ease-in-out infinite}
+.cell.is-last{border-color:var(--jade-hi)}
+.cell.is-last.is-done{background:linear-gradient(135deg,#fff,var(--jade-hi))}
+@keyframes cellPulse{50%{box-shadow:0 0 6px var(--cinnabar-hot)}}
+.detail{flex:none;min-height:6.6em;padding:.9em 1em;border-left:2px solid var(--cinnabar-hot);background:linear-gradient(90deg,rgba(198,58,36,.14),transparent)}
+.detail-no{font-size:.78rem;letter-spacing:.5em;color:var(--gold)}
+.detail-name{margin:.1em 0;font:400 clamp(1.7rem,2.6vw,2.3rem)/1.2 var(--f-brush);letter-spacing:.12em;color:var(--bone)}
+.detail-meta{font-size:.82rem;line-height:1.6;color:var(--bone-dim)}
+.ledger .btn{flex:none}
+
+/* ---- 响应式 ---- */
+@media (max-width:900px){
+  .road{height:720vh}
+  .road-grid{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1.05fr)}
+  .road .sec-en,.road-hint{display:none}
+  .ledger{padding:10px}
+  .detail{min-height:0;padding:.5em .8em}
+  .detail-meta{display:none}
+  .grid81{min-height:90px}
+  .ledger .btn{padding:.8em 1em .8em 1.5em}
+  .cell i{display:none}
+  .traveler{width:min(76%,360px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .fig,.cell.is-cur{animation:none}
+}

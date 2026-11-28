@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>紅樓夢 · 太虛幻境</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;500;600;700&family=ZCOOL+XiaoWei&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-ink: #0d0b0c;
+      --bg-ink-soft: #151113;
+      --bg-paper: #191416;
+      --bg-card: rgba(26, 21, 23, 0.78);
+      --text-primary: #ebe3d5;
+      --text-secondary: #b5aa99;
+      --text-muted: #786f64;
+      --accent-rouge: #9e333b;
+      --accent-rouge-glow: rgba(158, 51, 59, 0.32);
+      --accent-gold: #b49a6e;
+      --accent-jade: #5c6f70;
+      --border-hairline: rgba(235, 227, 213, 0.11);
+      --border-rouge: rgba(158, 51, 59, 0.42);
+      --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+      --font-calligraphy: 'Ma Shan Zheng', 'ZCOOL XiaoWei', 'Kaiti SC', 'STKaiti', serif;
+      --font-title: 'ZCOOL XiaoWei', 'Noto Serif SC', 'Songti SC', serif;
+      --transition-slow: 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-mid: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.awakened {
+      --bg-ink: #111316;
+      --bg-ink-soft: #171a1f;
+      --bg-paper: #1b1f25;
+      --bg-card: rgba(25, 29, 35, 0.8);
+      --accent-rouge: #7d8b99;
+      --accent-rouge-glow: rgba(125, 139, 153, 0.25);
+      --accent-gold: #9aa3ad;
+      --border-rouge: rgba(154, 163, 173, 0.35);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-ink);
+      color: var(--text-primary);
+      font-family: var(--font-serif);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(158, 51, 59, 0.08), transparent 42%),
+        radial-gradient(circle at 82% 76%, rgba(92, 111, 112, 0.07), transparent 48%),
+        var(--bg-ink);
+      min-height: 100vh;
+      line-height: 1.85;
+      transition: background var(--transition-slow), color var(--transition-slow);
+      position: relative;
+    }
+
+    /* Xuan paper noise texture */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Falling petals & snow canvas */
+    #atmosphere-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* Top Minimalist Nav */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 2.5rem;
+      background: linear-gradient(to bottom, rgba(13, 11, 12, 0.88), rgba(13, 11, 12, 0));
+      backdrop-filter: blur(4px);
+      transition: opacity 0.4s ease;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .seal-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--accent-rouge);
+      color: var(--accent-rouge);
+      font-family: var(--font-calligraphy);
+      font-size: 0.95rem;
+      line-height: 1;
+      border-radius: 2px;
+      box-shadow: inset 0 0 6px var(--accent-rouge-glow);
+      transition: border-color var(--transition-slow), color var(--transition-slow);
+    }
+
+    .nav-brand span:last-child {
+      letter-spacing: 0.28em;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.88rem;
+      letter-spacing: 0.2em;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1px;
+      background: var(--accent-rouge);
+      transition: width 0.35s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .ctrl-btn {
+      background: rgba(235, 227, 213, 0.04);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      padding: 0.38rem 0.82rem;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .ctrl-btn:hover,
+    .ctrl-btn.active {
+      border-color: var(--accent-rouge);
+      color: var(--text-primary);
+      background: rgba(158, 51, 59, 0.14);
+    }
+
+    /* Main Container */
+    main {
+      position: relative;
+      z-index: 30;
+    }
+
+    section {
+      position: relative;
+      padding: 6.5rem 2rem;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Moon & Bamboo SVG Backdrop */
+    .hero-moon {
+      position: absolute;
+      width: min(520px, 82vw);
+      height: min(520px, 82vw);
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 42% 40%,
+        rgba(235, 227, 213, 0.11) 0%,
+        rgba(235, 227, 213, 0.04) 48%,
+        transparent 72%
+      );
+      box-shadow: 0 0 120px rgba(235, 227, 213, 0.05);
+      pointer-events: none;
+      z-index: 1;
+      animation: moonBreathe 10s ease-in-out infinite;
+    }
+
+    @keyframes moonBreathe {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.03); opacity: 1; }
+    }
+
+    .bamboo-silhouette {
+      position: absolute;
+      right: 4%;
+      bottom: 0;
+      width: min(360px, 44vw);
+      height: auto;
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(2.2rem, 6vw, 5.5rem);
+    }
+
+    .hero-title-vertical {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      opacity: 0;
+      animation: fadeUpSlow 1.4s 0.2s forwards;
+    }
+
+    .hero-title-vertical h1 {
+      font-family: var(--font-calligraphy);
+      font-size: clamp(3.6rem, 7vw, 5.6rem);
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      color: var(--text-primary);
+      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+      line-height: 1.15;
+    }
+
+    .seal-stamp {
+      writing-mode: vertical-rl;
+      border: 1.5px solid var(--accent-rouge);
+      color: var(--accent-rouge);
+      padding: 0.45rem 0.28rem;
+      font-family: var(--font-calligraphy);
+      font-size: 1.12rem;
+      letter-spacing: 0.18em;
+      background: rgba(158, 51, 59, 0.08);
+      box-shadow: 0 0 18px var(--accent-rouge-glow);
+      transition: all var(--transition-slow);
+    }
+
+    .hero-poem-vertical {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      display: flex;
+      gap: 1.35rem;
+      font-size: clamp(1rem, 1.8vw, 1.22rem);
+      letter-spacing: 0.34em;
+      color: var(--text-secondary);
+      line-height: 2;
+      opacity: 0;
+      animation: fadeUpSlow 1.4s 0.55s forwards;
+    }
+
+    .hero-poem-vertical .col-accent {
+      color: var(--text-primary);
+    }
+
+    .hero-poem-vertical .col-author {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      letter-spacing: 0.28em;
+      align-self: flex-end;
+    }
+
+    .hero-enter {
+      margin-top: 3.8rem;
+      position: relative;
+      z-index: 5;
+      opacity: 0;
+      animation: fadeUpSlow 1.4s 0.9s forwards;
+    }
+
+    .enter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.72rem 2rem;
+      border: 1px solid var(--border-rouge);
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: 0.38em;
+      font-size: 0.9rem;
+      background: rgba(158, 51, 59, 0.07);
+      transition: all 0.4s ease;
+    }
+
+    .enter-btn:hover {
+      background: rgba(158, 51, 59, 0.2);
+      box-shadow: 0 0 28px var(--accent-rouge-glow);
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeUpSlow {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 1.5rem;
+      margin-bottom: 3.2rem;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.35em;
+      color: var(--accent-rouge);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-title);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: var(--text-primary);
+    }
+
+    .section-epigraph {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      letter-spacing: 0.14em;
+      max-width: 420px;
+      text-align: right;
+    }
+
+    /* Section I: 薄命司十二釵 */
+    .registry-layout {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .character-roster {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      border-right: 1px solid var(--border-hairline);
+      padding-right: 1.5rem;
+    }
+
+    .roster-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 0.85rem 1.1rem;
+      color: var(--text-secondary);
+      font-family: var(--font-serif);
+      cursor: pointer;
+      transition: all 0.35s ease;
+      position: relative;
+    }
+
+    .roster-btn:hover {
+      color: var(--text-primary);
+      background: rgba(235, 227, 213, 0.03);
+    }
+
+    .roster-btn.active {
+      color: var(--text-primary);
+      border-color: var(--border-rouge);
+      background: linear-gradient(90deg, rgba(158, 51, 59, 0.14), rgba(158, 51, 59, 0.02));
+    }
+
+    .roster-name {
+      font-size: 1.08rem;
+      letter-spacing: 0.25em;
+    }
+
+    .roster-epithet {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+    }
+
+    .roster-btn.active .roster-epithet {
+      color: var(--accent-gold);
+    }
+
+    /* Character Folio Card */
+    .folio-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      padding: 2.8rem 3rem;
+      position: relative;
+      min-height: 440px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .folio-card::before,
+    .folio-card::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: var(--accent-gold);
+      border-style: solid;
+      opacity: 0.45;
+    }
+
+    .folio-card::before {
+      top: 14px;
+      left: 14px;
+      border-width: 1px 0 0 1px;
+    }
+
+    .folio-card::after {
+      bottom: 14px;
+      right: 14px;
+      border-width: 0 1px 1px 0;
+    }
+
+    .folio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      margin-bottom: 2.2rem;
+      border-bottom: 1px dashed var(--border-hairline);
+      padding-bottom: 1.6rem;
+    }
+
+    .folio-identity h3 {
+      font-family: var(--font-calligraphy);
+      font-size: 2.5rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .folio-meta {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--accent-gold);
+      letter-spacing: 0.18em;
+    }
+
+    .folio-motif {
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .folio-body {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .folio-prose {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .folio-block-title {
+      font-size: 0.78rem;
+      letter-spacing: 0.28em;
+      color: var(--accent-rouge);
+      margin-bottom: 0.4rem;
+    }
+
+    .folio-desc {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 2;
+      letter-spacing: 0.06em;
+    }
+
+    .folio-fate {
+      padding: 0.9rem 1.2rem;
+      border-left: 2px solid var(--accent-rouge);
+      background: rgba(158, 51, 59, 0.06);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      letter-spacing: 0.1em;
+    }
+
+    .folio-verse-vertical {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      padding: 1.2rem 1rem;
+      border: 1px solid var(--border-hairline);
+      background: rgba(13, 11, 12, 0.55);
+      font-size: 1.05rem;
+      letter-spacing: 0.28em;
+      line-height: 2.1;
+      color: var(--text-primary);
+      min-height: 250px;
+    }
+
+    /* Section II: 詩詞墨跡 */
+    .poems-tabs {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 2.2rem;
+      flex-wrap: wrap;
+    }
+
+    .poem-tab {
+      background: transparent;
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      padding: 0.55rem 1.4rem;
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      letter-spacing: 0.22em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .poem-tab:hover {
+      border-color: var(--text-muted);
+      color: var(--text-primary);
+    }
+
+    .poem-tab.active {
+      border-color: var(--accent-rouge);
+      color: var(--text-primary);
+      background: rgba(158, 51, 59, 0.14);
+    }
+
+    .poem-scroll {
+      background:
+        linear-gradient(135deg, rgba(235, 227, 213, 0.03), transparent 55%),
+        var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      padding: 3rem 2.8rem;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .poem-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .poem-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .poem-title-row h3 {
+      font-family: var(--font-calligraphy);
+      font-size: 2rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+    }
+
+    .poem-source {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      letter-spacing: 0.16em;
+    }
+
+    .poem-line {
+      font-size: 1.06rem;
+      letter-spacing: 0.18em;
+      color: var(--text-secondary);
+      padding: 0.32rem 0.65rem;
+      border-left: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .poem-line:hover,
+    .poem-line.selected {
+      color: var(--text-primary);
+      border-left-color: var(--accent-rouge);
+      background: rgba(158, 51, 59, 0.07);
+    }
+
+    .poem-annotation {
+      border-left: 1px solid var(--border-hairline);
+      padding-left: 2rem;
+      position: sticky;
+      top: 6rem;
+    }
+
+    .annotation-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      letter-spacing: 0.25em;
+      color: var(--accent-rouge);
+      border: 1px solid var(--border-rouge);
+      padding: 0.15rem 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .annotation-quote {
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      letter-spacing: 0.14em;
+      margin-bottom: 1rem;
+      line-height: 1.8;
+    }
+
+    .annotation-note {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.95;
+      letter-spacing: 0.06em;
+    }
+
+    /* Section III: 夢醒終章 */
+    .finale {
+      text-align: center;
+      padding: 7rem 2rem 8rem;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .finale-verse {
+      font-family: var(--font-title);
+      font-size: clamp(1.35rem, 2.8vw, 2.05rem);
+      letter-spacing: 0.28em;
+      line-height: 2.3;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .finale-sub {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      letter-spacing: 0.22em;
+      margin-bottom: 3rem;
+    }
+
+    .awaken-btn {
+      background: transparent;
+      border: 1px solid var(--border-rouge);
+      color: var(--text-primary);
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      letter-spacing: 0.35em;
+      padding: 0.85rem 2.4rem;
+      cursor: pointer;
+      transition: all 0.5s ease;
+    }
+
+    .awaken-btn:hover {
+      background: rgba(235, 227, 213, 0.08);
+      box-shadow: 0 0 36px rgba(235, 227, 213, 0.12);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.2rem 1rem 3rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.25em;
+      border-top: 1px solid var(--border-hairline);
+      position: relative;
+      z-index: 30;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .registry-layout {
+        grid-template-columns: 1fr;
+      }
+      .character-roster {
+        flex-direction: row;
+        overflow-x: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
+        padding-right: 0;
+        padding-bottom: 0.8rem;
+      }
+      .roster-btn {
+        flex-shrink: 0;
+        width: auto;
+        gap: 0.8rem;
+      }
+      .folio-body {
+        grid-template-columns: 1fr;
+      }
+      .folio-verse-vertical {
+        writing-mode: horizontal-tb;
+        min-height: auto;
+        letter-spacing: 0.16em;
+      }
+      .poem-scroll {
+        grid-template-columns: 1fr;
+      }
+      .poem-annotation {
+        border-left: none;
+        border-top: 1px solid var(--border-hairline);
+        padding-left: 0;
+        padding-top: 1.5rem;
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .top-nav {
+        padding: 0.9rem 1.2rem;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero-inner {
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .hero-title-vertical,
+      .hero-poem-vertical {
+        writing-mode: horizontal-tb;
+        text-align: center;
+      }
+      .hero-poem-vertical {
+        flex-direction: column;
+        gap: 0.4rem;
+        letter-spacing: 0.18em;
+      }
+      .hero-poem-vertical .col-author {
+        align-self: center;
+      }
+      .folio-card {
+        padding: 1.8rem 1.4rem;
+      }
+      .poem-scroll {
+        padding: 1.8rem 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <canvas id="atmosphere-canvas" aria-hidden="true"></canvas>
+
+  <nav class="top-nav">
+    <a href="#hero" class="nav-brand">
+      <span class="seal-mini">夢</span>
+      <span>太虛幻境</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#registry">薄命司</a></li>
+      <li><a href="#poems">詩詞墨跡</a></li>
+      <li><a href="#finale">夢醒終章</a></li>
+    </ul>
+    <div class="nav-controls">
+      <button id="particle-btn" class="ctrl-btn active" type="button" title="切換落花與飛雪">落花</button>
+      <button id="music-btn" class="ctrl-btn" type="button" title="撫琴聽曲">撫琴 · 靜</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section id="hero" class="hero">
+      <div class="hero-moon" aria-hidden="true"></div>
+
+      <!-- Subtle ink bamboo SVG -->
+      <svg class="bamboo-silhouette" viewBox="0 0 320 420" fill="none" aria-hidden="true">
+        <path d="M240 420 C235 320, 228 220, 210 80" stroke="#ebe3d5" stroke-width="3" stroke-linecap="round"/>
+        <path d="M275 420 C272 340, 278 240, 290 120" stroke="#ebe3d5" stroke-width="2" stroke-linecap="round"/>
+        <path d="M225 250 C190 225, 165 218, 130 226 C168 232, 195 242, 225 250 Z" fill="#ebe3d5"/>
+        <path d="M218 180 C180 158, 150 156, 118 168 C156 171, 185 178, 218 180 Z" fill="#ebe3d5"/>
+        <path d="M213 130 C245 104, 275 98, 305 106 C272 114, 244 123, 213 130 Z" fill="#ebe3d5"/>
+        <path d="M280 210 C250 194, 232 192, 206 202 C236 204, 258 208, 280 210 Z" fill="#ebe3d5"/>
+      </svg>
+
+      <div class="hero-inner">
+        <div class="hero-title-vertical">
+          <h1>紅樓夢</h1>
+          <span class="seal-stamp">太虛幻境</span>
+        </div>
+
+        <div class="hero-poem-vertical">
+          <span class="col-accent">滿紙荒唐言</span>
+          <span class="col-accent">一把辛酸淚</span>
+          <span>都云作者痴</span>
+          <span>誰解其中味</span>
+          <span class="col-author">甲戌本 · 題詩</span>
+        </div>
+      </div>
+
+      <div class="hero-enter">
+        <a href="#registry" class="enter-btn">入夢 · 覽冊</a>
+      </div>
+    </section>
+
+    <!-- Section I: 薄命司 -->
+    <section id="registry" class="reveal">
+      <div class="section-head">
+        <div>
+          <span class="section-label">第五回 · 太虛幻境薄命司</span>
+          <h2 class="section-title">金陵十二釵判詞</h2>
+        </div>
+        <p class="section-epigraph">
+          春恨秋悲皆自惹，花容月貌為誰妍。一朝春盡紅顏老，花落人亡兩不知。
+        </p>
+      </div>
+
+      <div class="registry-layout">
+        <div class="character-roster" id="roster" role="tablist" aria-label="人物畫冊"></div>
+        <article class="folio-card" id="folio-card" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- Section II: 詩詞墨跡 -->
+    <section id="poems" class="reveal">
+      <div class="section-head">
+        <div>
+          <span class="section-label">大觀園 · 泣血吟哦</span>
+          <h2 class="section-title">詩詞墨跡箋注</h2>
+        </div>
+        <p class="section-epigraph">
+          點選詩句，可覽其中隱喻與身世悲音。
+        </p>
+      </div>
+
+      <div class="poems-tabs" id="poems-tabs" role="tablist" aria-label="詩詞選篇"></div>
+
+      <div class="poem-scroll">
+        <div class="poem-lines" id="poem-lines"></div>
+        <aside class="poem-annotation" id="poem-annotation"></aside>
+      </div>
+    </section>
+
+    <!-- Section III: 夢醒終章 -->
+    <section id="finale" class="finale reveal">
+      <p class="finale-verse">
+        為官的，家業凋零；富貴的，金銀散盡。<br />
+        有恩的，死裡逃生；無情的，分明報應。<br />
+        落了片白茫茫大地真乾淨！
+      </p>
+      <p class="finale-sub">—— 第五回 · 《收尾 · 飛鳥各投林》 ——</p>
+      <button id="awaken-btn" class="awaken-btn" type="button">夢醒 · 歸於白雪</button>
+    </section>
+  </main>
+
+  <footer>
+    假作真時真亦假，無為有處有還無 · 紅樓一夢
+  </footer>
+
+  <script>
+    // =========================================================
+    // 1. Character Registry Data (金陵十二釵及副冊代表)
+    // =========================================================
+    const CHARACTERS = [
+      {
+        id: 'daiyu',
+        name: '林黛玉',
+        epithet: '瀟湘妃子',
+        hall: '瀟湘館 · 絳珠仙草',
+        fateBadge: '玉帶林中掛 · 淚盡而逝',
+        verse: '可嘆停機德，堪憐詠絮才。\n玉帶林中掛，金簪雪裡埋。',
+        desc: '西方靈河岸上三生石畔的絳珠仙草，只為酬報神瑛侍者甘露之惠，下世為人，以一生眼淚相還。她孤高敏慧，詩才冠絕大觀園，卻終究寄人籬下，在寶玉大婚之夜焚稿斷痴情，魂歸離恨天。',
+        fate: '「質本潔來還潔去，強於污淖陷渠溝。」—— 一捧淨土掩風流，空餘瀟湘翠竹泣秋風。',
+        motif: `<svg viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="40" r="34" stroke="#9e333b" stroke-width="1" stroke-dasharray="3 3"/>
+          <path d="M40 68 V14" stroke="#ebe3d5" stroke-width="1.6"/>
+          <path d="M40 46 C28 40, 22 36, 16 39 C22 44, 30 46, 40 46 Z" fill="#ebe3d5" opacity="0.8"/>
+          <path d="M40 31 C52 25, 58 21, 64 24 C58 29, 50 31, 40 31 Z" fill="#9e333b" opacity="0.85"/>
+        </svg>`
+      },
+      {
+        id: 'baochai',
+        name: '薛寶釵',
+        epithet: '蘅蕪君',
+        hall: '蘅蕪苑 · 冷香丸',
+        fateBadge: '金簪雪裡埋 · 孤守空閨',
+        verse: '可嘆停機德，堪憐詠絮才。\n玉帶林中掛，金簪雪裡埋。',
+        desc: '端莊穩重，博學通達，自帶從胎裡帶來的一股熱毒，須以「冷香丸」壓制。她順應世俗禮法，終成「金玉良緣」，卻換不回賈寶玉的心；寶玉懸崖撒手出家後，她獨守冷清孤寂的後半生。',
+        fate: '「任是無情也動人。」—— 縱得舉案齊眉之名，難免齊眉舉案之悲，金簪終究埋於冷雪。',
+        motif: `<svg viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="40" r="34" stroke="#b49a6e" stroke-width="1" opacity="0.6"/>
+          <path d="M22 58 L58 22" stroke="#b49a6e" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="58" cy="22" r="5" stroke="#ebe3d5" stroke-width="1.3"/>
+          <path d="M20 62 H60" stroke="#ebe3d5" stroke-width="1" stroke-dasharray="2 3"/>
+        </svg>`
+      },
+      {
+        id: 'yuanchun',
+        name: '賈元春',
+        epithet: '賢德妃',
+        hall: '鳳藻宮 · 省親別院',
+        fateBadge: '虎兕相逢大夢歸',
+        verse: '二十年來辨是非，榴花開處照宮闈。\n三春爭及初春景，虎兕相逢大夢歸。',
+        desc: '賈府榮耀的頂樑柱，貴為皇妃卻深鎖「不得見人的去處」。省親之夜繁華至極，她卻淚如雨下，嘆息天倫難享。她的早逝，宣告賈府靠山傾頹，大廈將傾。',
+        fate: '「喜榮華正好，恨無常又到。」—— 烈火烹油、鮮花著錦之盛，轉瞬化作宮闈一夢。',
+        motif: `<svg viewBox="0 0 80 80" fill="none">
+          <rect x="16" y="16" width="48" height="48" stroke="#9e333b" stroke-width="1" opacity="0.6"/>
+          <circle cx="40" cy="40" r="14" stroke="#b49a6e" stroke-width="1.4"/>
+          <path d="M40 16 V26 M40 54 V64 M16 40 H26 M54 40 H64" stroke="#ebe3d5" stroke-width="1"/>
+        </svg>`
+      },
+      {
+        id: 'tanchun',
+        name: '賈探春',
+        epithet: '蕉下客',
+        hall: '秋爽齋 · 遠嫁海疆',
+        fateBadge: '千里東風一夢遙',
+        verse: '才自精明志自高，生於末世運偏消。\n清明涕送江邊望，千里東風一夢遙。',
+        desc: '庶出卻胸懷遠志，興利除弊改革大觀園，獨具敏銳眼光。然而生於賈府末世，縱有男兒般才略亦難挽狂瀾，最終遠嫁他鄉，與親人隔海相望，永無歸期。',
+        fate: '「一帆風雨路三千，把骨肉家園齊來拋閃。」—— 斷線風箏乘風去，回首故園已蒼茫。',
+        motif: `<svg viewBox="0 0 80 80" fill="none">
+          <polygon points="40,14 60,36 40,62 20,36" stroke="#ebe3d5" stroke-width="1.3"/>
+          <path d="M40 14 V62 M20 36 H60" stroke="#b49a6e" stroke-width="0.9" opacity="0.7"/>
+          <path d="M40 62 C44 68, 36 72, 42 76" stroke="#9e333b" stroke-width="1.2"/>
+        </svg>`
+      },
+      {
+        id: 'xiangyun',
+        name: '史湘雲',
+        epithet: '枕霞舊友',
+        hall: '蘆雪庵 · 醉臥芍藥',
+        fateBadge: '湘江水逝楚雲飛',
+        verse: '富貴又何為，襁褓之間父母違。\n展眼吊斜暉，湘江水逝楚雲飛。',
+        desc: '豪爽豁達、英氣勃勃，醉眠芍藥裀是紅樓中最明媚的剪影。然而自幼父母雙亡，短暫婚後丈夫早逝，豪門煙雲散盡，落得孤苦飄零、白首嘆斜暉。',
+        fate: '「廝配得才貌仙郎，博得個地久天長，準折得幼年時坎坷形狀。終久是雲散高唐，水涸湘江。」',
+        motif: `<svg viewBox="0 0 80 80" fill="none">
+          <path d="M16 48 C26 42, 34 54, 44 48 C54 42, 60 50, 66 46" stroke="#ebe3d5" stroke-width="1.4"/>
+          <path d="M22 30 C28 22, 40 24, 44 30 C50 24, 60 26, 62 32" stroke="#9e333b" stroke-width="1.2" opacity="0.85"/>
+        </svg>`
+      },
+      {
+        id: 'miaoyu',
+        name: '妙玉',
+        epithet: '檻外人',
+        hall: '櫳翠庵 · 雪水烹茶',
+        fateBadge: '終陷淖泥中',
+        verse: '欲潔何曾潔，雲空未必空。\n可憐金玉質，終陷淖泥中。',
+        desc: '帶髮修行的才女，孤僻清高至極，用梅花雪水烹茶，嫌棄凡塵俗物。可她心底仍存塵念，自署「檻外人」卻未能真正看破紅塵；賈府敗落後遭劫持，潔白之身終陷泥淖。',
+        fate: '「氣質美如蘭，才華馥比仙。天生成孤癖人皆罕。」—— 愈是執著於無塵，愈難逃紅塵劫數。',
+        motif: `<svg viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="40" r="24" stroke="#ebe3d5" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <circle cx="40" cy="40" r="6" fill="#9e333b" opacity="0.8"/>
+          <circle cx="40" cy="24" r="3" stroke="#ebe3d5" stroke-width="1"/>
+          <circle cx="40" cy="56" r="3" stroke="#ebe3d5" stroke-width="1"/>
+          <circle cx="24" cy="40" r="3" stroke="#ebe3d5" stroke-width="1"/>
+          <circle cx="56" cy="40" r="3" stroke="#ebe3d5" stroke-width="1"/>
+        </svg>`
+      },
+      {
+        id: 'xifeng',
+        name: '王熙鳳',
+        epithet: '鳳辣子',
+        hall: '榮禧堂 · 弄權鐵檻寺',
+        fateBadge: '哭向金陵事更哀',
+        verse: '凡鳥偏從末世來，都知愛慕此生才。\n一從二令三人木，哭向金陵事更哀。',
+        desc: '八面玲瓏、殺伐決斷，以一己之力支撐榮國府內外，卻也貪財弄權、機關算盡。待到賈府抄家敗落，眾叛親離、病骨支離，一生算計反誤了卿卿性命。',
+        fate: '「機關算盡太聰明，反算了卿卿性命。」—— 生前心已碎，死後威望空，草草捲入黃土。',
+        motif: `<svg viewBox="0 0 80 80" fill="none">
+          <path d="M18 58 L40 18 L62 58 Z" stroke="#b49a6e" stroke-width="1.3"/>
+          <path d="M28 58 L40 34 L52 58" stroke="#9e333b" stroke-width="1.2"/>
+        </svg>`
+      },
+      {
+        id: 'qingwen',
+        name: '晴雯',
+        epithet: '芙蓉花神',
+        hall: '怡紅院 · 病補雀金裘',
+        fateBadge: '心比天高 · 壽夭多因毀謗生',
+        verse: '霽月難逢，彩雲易散。\n心比天高，身為下賤。風流靈巧招人怨。',
+        desc: '雖為丫鬟，卻生就一副不肯低頭的傲骨。撕扇作千金一笑，病中徹夜補完雀金裘。因容貌出眾、性情剛烈遭讒言中傷，重病中被逐出大觀園，含冤而死。',
+        fate: '「茜紗窗下，我本無緣；黃土壟中，卿何薄命！」—— 一篇《芙蓉女兒誄》，祭盡紅樓所有不屈的孤魂。',
+        motif: `<svg viewBox="0 0 80 80" fill="none">
+          <path d="M40 16 C48 28, 58 34, 40 58 C22 34, 32 28, 40 16 Z" stroke="#9e333b" stroke-width="1.4"/>
+          <path d="M24 52 C32 46, 48 46, 56 52" stroke="#ebe3d5" stroke-width="1.1"/>
+        </svg>`
+      }
+    ];
+
+    // =========================================================
+    // 2. Poems & Annotations Data
+    // =========================================================
+    const POEMS = [
+      {
+        id: 'zanghua',
+        title: '葬花吟',
+        source: '第二十七回 · 林黛玉',
+        lines: [
+          {
+            text: '花謝花飛花滿天，紅消香斷有誰憐？',
+            tag: '起興 · 惜花自況',
+            note: '暮春落花漫天飛舞，實則是黛玉對自身青春易逝、孤苦無依的深沉哀嘆。紅消香斷，無人憐惜。'
+          },
+          {
+            text: '遊絲軟繫飄春榭，落絮輕沾撲繡簾。',
+            tag: '景語 · 幽怨',
+            note: '遊絲欲留春而無力，柳絮飄零沾染繡簾，寫盡大觀園繁華背後的清冷與無奈。'
+          },
+          {
+            text: '願奴脅下生雙翼，隨花飛到天盡頭。',
+            tag: '痴願 · 逃離',
+            note: '在禮法與世俗的逼仄中，她幻想化作飛鳥隨花遠去，只求一個潔淨自由之所。'
+          },
+          {
+            text: '天盡頭，何處有香丘？',
+            tag: '絕望 · 叩問',
+            note: '全詩最沉痛的轉折——即便飛到天盡頭，世間又何處容得下一座乾淨的香丘？'
+          },
+          {
+            text: '未若錦囊收艷骨，一抔淨土掩風流。',
+            tag: '歸宿 · 孤潔',
+            note: '既無處可逃，不如以錦囊盛花、淨土埋葬，守住最後一分不被玷污的尊嚴。'
+          },
+          {
+            text: '質本潔來還潔去，強於污淖陷渠溝。',
+            tag: '風骨 · 傲岸',
+            note: '黛玉一生的人格宣言：寧可早逝於純潔，也絕不隨波逐流、淪落污濁。'
+          },
+          {
+            text: '儂今葬花人笑痴，他年葬儂知是誰？',
+            tag: '悲讖 · 宿命',
+            note: '今日我為花落淚葬花，他年我香消玉殞，又有誰來收斂我的孤魂？一語成讖。'
+          },
+          {
+            text: '一朝春盡紅顏老，花落人亡兩不知！',
+            tag: '終響 · 絕唱',
+            note: '春盡、花落、人亡同時收束，天地歸於寂滅，令人肝腸寸斷。'
+          }
+        ]
+      },
+      {
+        id: 'wangningmei',
+        title: '枉凝眉',
+        source: '第五回 · 紅樓夢曲',
+        lines: [
+          {
+            text: '一個是閬苑仙葩，一個是美玉無瑕。',
+            tag: '前緣 · 木石',
+            note: '「閬苑仙葩」指絳珠仙草林黛玉，「美玉無瑕」指通靈寶玉賈寶玉，本是天造地設的前世之緣。'
+          },
+          {
+            text: '若說沒奇緣，今生偏又遇著他；',
+            tag: '相逢 · 宿命',
+            note: '既是無緣，偏又在人間重逢，朝夕相伴、心意相通。'
+          },
+          {
+            text: '若說有奇緣，如何心事終虛化？',
+            tag: '詰問 · 遺憾',
+            note: '既是有緣，卻偏偏有始無終，山盟海誓終成一場鏡花水月。'
+          },
+          {
+            text: '一個枉自嗟呀，一個空勞牽掛。',
+            tag: '錯位 · 悲涼',
+            note: '黛玉徒然嘆息，寶玉空自牽掛，世事無常，有情人終難成眷屬。'
+          },
+          {
+            text: '一個是水中月，一個是鏡中花。',
+            tag: '幻滅 · 空相',
+            note: '看得到卻觸不及，紅樓深情最終皆落入「太虛幻境」的空相之中。'
+          },
+          {
+            text: '想眼中能有多少淚珠兒，怎經得秋流到冬盡，春流到夏！',
+            tag: '還淚 · 絕筆',
+            note: '照應「還淚」之說——四季輪轉，淚流不斷，直至生命燃盡、淚盡而逝。'
+          }
+        ]
+      },
+      {
+        id: 'haoliaoge',
+        title: '好了歌 · 解注',
+        source: '第一回 · 甄士隱',
+        lines: [
+          {
+            text: '陋室空堂，當年笏滿床；衰草枯楊，曾為歌舞場。',
+            tag: '盛衰 · 滄桑',
+            note: '昔日朝堂顯貴、笙歌徹夜的豪門，轉眼化作斷壁殘垣與枯楊衰草。'
+          },
+          {
+            text: '蛛絲兒結滿雕樑，綠紗今又糊在蓬窗上。',
+            tag: '對比 · 幻滅',
+            note: '雕樑畫棟結滿蛛網，昔日貴族窗紗如今糊在窮苦茅屋之上，榮華如過眼雲煙。'
+          },
+          {
+            text: '說什麼脂正濃，粉正香，如何兩鬢又成霜？',
+            tag: '紅顏 · 白首',
+            note: '紅顏未老恩先斷，轉眼已是霜染雙鬢，青春之美最難久留。'
+          },
+          {
+            text: '昨宵黃土隴頭埋白骨，今宵紅燈帳底臥鴛鴦。',
+            tag: '無常 · 諷世',
+            note: '生死與歡愛緊鄰，世態炎涼、新舊交替，何曾有人真正為逝者久留。'
+          },
+          {
+            text: '甚荒唐，到頭來都是為他人作嫁衣裳！',
+            tag: '醒悟 · 終結',
+            note: '畢生追逐功名利祿、兒女情長，到頭來不過一場空忙，皆是虛妄。'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================
+    // 3. Render Character Roster & Folio
+    // =========================================================
+    const rosterEl = document.getElementById('roster');
+    const folioEl = document.getElementById('folio-card');
+    let activeCharId = CHARACTERS[0].id;
+
+    function renderRoster() {
+      rosterEl.innerHTML = CHARACTERS.map(
+        (c) => `
+          <button
+            class="roster-btn ${c.id === activeCharId ? 'active' : ''}"
+            data-id="${c.id}"
+            type="button"
+            role="tab"
+            aria-selected="${c.id === activeCharId}"
+          >
+            <span class="roster-name">${c.name}</span>
+            <span class="roster-epithet">${c.epithet}</span>
+          </button>
+        `
+      ).join('');
+
+      rosterEl.querySelectorAll('.roster-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCharId = btn.dataset.id;
+          renderRoster();
+          renderFolio(true);
+        });
+      });
+    }
+
+    function renderFolio(animate = false) {
+      const char = CHARACTERS.find((c) => c.id === activeCharId);
+      if (!char) return;
+
+      const updateContent = () => {
+        folioEl.innerHTML = `
+          <div class="folio-header">
+            <div class="folio-identity">
+              <h3>${char.name}</h3>
+              <div class="folio-meta">
+                <span>${char.epithet}</span>
+                <span>·</span>
+                <span>${char.hall}</span>
+              </div>
+            </div>
+            <div class="folio-motif" aria-hidden="true">${char.motif}</div>
+          </div>
+          <div class="folio-body">
+            <div class="folio-prose">
+              <div>
+                <div class="folio-block-title">身世 · 悲情</div>
+                <p class="folio-desc">${char.desc}</p>
+              </div>
+              <div>
+                <div class="folio-block-title">歸宿 · 嘆詠</div>
+                <div class="folio-fate">${char.fate}</div>
+              </div>
+            </div>
+            <div class="folio-verse-vertical">${char.verse.replace(/\n/g, '<br/>')}</div>
+          </div>
+        `;
+        folioEl.style.opacity = '1';
+        folioEl.style.transform = 'translateY(0)';
+      };
+
+      if (animate) {
+        folioEl.style.opacity = '0';
+        folioEl.style.transform = 'translateY(8px)';
+        setTimeout(updateContent, 200);
+      } else {
+        updateContent();
+      }
+    }
+
+    renderRoster();
+    renderFolio(false);
+
+    // =========================================================
+    // 4. Render Poems & Interactive Annotations
+    // =========================================================
+    const poemsTabsEl = document.getElementById('poems-tabs');
+    const poemLinesEl = document.getElementById('poem-lines');
+    const poemAnnotationEl = document.getElementById('poem-annotation');
+
+    let activePoemId = POEMS[0].id;
+    let activeLineIndex = 0;
+
+    function renderPoemTabs() {
+      poemsTabsEl.innerHTML = POEMS.map(
+        (p) => `
+          <button
+            class="poem-tab ${p.id === activePoemId ? 'active' : ''}"
+            data-id="${p.id}"
+            type="button"
+            role="tab"
+            aria-selected="${p.id === activePoemId}"
+          >${p.title}</button>
+        `
+      ).join('');
+
+      poemsTabsEl.querySelectorAll('.poem-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activePoemId = btn.dataset.id;
+          activeLineIndex = 0;
+          renderPoemTabs();
+          renderPoemContent();
+        });
+      });
+    }
+
+    function renderPoemContent() {
+      const poem = POEMS.find((p) => p.id === activePoemId);
+      if (!poem) return;
+
+      poemLinesEl.innerHTML = `
+        <div class="poem-title-row">
+          <h3>${poem.title}</h3>
+          <span class="poem-source">${poem.source}</span>
+        </div>
+        ${poem.lines
+          .map(
+            (line, idx) => `
+              <div
+                class="poem-line ${idx === activeLineIndex ? 'selected' : ''}"
+                data-idx="${idx}"
+                tabindex="0"
+              >${line.text}</div>
+            `
+          )
+          .join('')}
+      `;
+
+      const selectedLine = poem.lines[activeLineIndex];
+      poemAnnotationEl.innerHTML = `
+        <span class="annotation-tag">${selectedLine.tag}</span>
+        <p class="annotation-quote">「${selectedLine.text}」</p>
+        <p class="annotation-note">${selectedLine.note}</p>
+      `;
+
+      poemLinesEl.querySelectorAll('.poem-line').forEach((el) => {
+        const select = () => {
+          activeLineIndex = Number(el.dataset.idx);
+          renderPoemContent();
+        };
+        el.addEventListener('click', select);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            select();
+          }
+        });
+      });
+    }
+
+    renderPoemTabs();
+    renderPoemContent();
+
+    // =========================================================
+    // 5. Falling Petals / Snow Canvas
+    // =========================================================
+    const canvas = document.getElementById('atmosphere-canvas');
+    const ctx = canvas.getContext('2d');
+    const particleBtn = document.getElementById('particle-btn');
+
+    let particleMode = 'petal'; // 'petal' | 'snow' | 'off'
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+    let mouseX = 0;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / width - 0.5) * 0.6;
+    });
+
+    class Particle {
+      constructor() {
+        this.reset(true);
+      }
+
+      reset(initial = false) {
+        this.x = Math.random() * width;
+        this.y = initial ? Math.random() * height : -20;
+        this.size = Math.random() * 4.5 + 2.5;
+        this.speedY = Math.random() * 0.65 + 0.32;
+        this.speedX = (Math.random() - 0.5) * 0.45;
+        this.angle = Math.random() * Math.PI * 2;
+        this.spin = (Math.random() - 0.5) * 0.02;
+        this.alpha = Math.random() * 0.48 + 0.22;
+      }
+
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX + mouseX * 0.4 + Math.sin(this.angle) * 0.22;
+        this.angle += this.spin;
+        if (this.y > height + 20 || this.x < -20 || this.x > width + 20) {
+          this.reset(false);
+        }
+      }
+
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.angle);
+
+        if (particleMode === 'petal') {
+          ctx.fillStyle = `rgba(175, 68, 76, ${this.alpha})`;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, this.size, this.size * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (particleMode === 'snow') {
+          ctx.fillStyle = `rgba(235, 227, 213, ${this.alpha * 0.85})`;
+          ctx.beginPath();
+          ctx.arc(0, 0, this.size * 0.52, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    const particles = Array.from({ length: 42 }, () => new Particle());
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, width, height);
+      if (particleMode !== 'off') {
+        for (const p of particles) {
+          p.update();
+          p.draw();
+        }
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    particleBtn.addEventListener('click', () => {
+      if (particleMode === 'petal') {
+        particleMode = 'snow';
+        particleBtn.textContent = '飛雪';
+        particleBtn.classList.add('active');
+      } else if (particleMode === 'snow') {
+        particleMode = 'off';
+        particleBtn.textContent = '止息';
+        particleBtn.classList.remove('active');
+      } else {
+        particleMode = 'petal';
+        particleBtn.textContent = '落花';
+        particleBtn.classList.add('active');
+      }
+    });
+
+    // =========================================================
+    // 6. Awaken Mode ("落了片白茫茫大地真乾淨")
+    // =========================================================
+    const awakenBtn = document.getElementById('awaken-btn');
+    awakenBtn.addEventListener('click', () => {
+      const isAwakened = document.body.classList.toggle('awakened');
+      if (isAwakened) {
+        awakenBtn.textContent = '再入紅樓一夢';
+        particleMode = 'snow';
+        particleBtn.textContent = '飛雪';
+        particleBtn.classList.add('active');
+      } else {
+        awakenBtn.textContent = '夢醒 · 歸於白雪';
+        particleMode = 'petal';
+        particleBtn.textContent = '落花';
+        particleBtn.classList.add('active');
+      }
+    });
+
+    // =========================================================
+    // 7. Gentle Ambient Guqin Synthesizer (Web Audio API)
+    // =========================================================
+    const musicBtn = document.getElementById('music-btn');
+    let audioCtx = null;
+    let musicTimer = null;
+    let isPlaying = false;
+
+    // Pentatonic scale (宮商角徵羽) in melancholic D minor / Qingyue feel
+    const GUQIN_NOTES = [293.66, 329.63, 349.23, 440.0, 523.25, 587.33, 659.25];
+
+    function pluckNote(freq) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      // Subtle guqin pitch glide
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.996, now + 2.4);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1100, now);
+      filter.frequency.exponentialRampToValueAtTime(280, now + 2.8);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.055, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 3.3);
+    }
+
+    function scheduleGuqin() {
+      if (!isPlaying) return;
+      const note = GUQIN_NOTES[Math.floor(Math.random() * GUQIN_NOTES.length)];
+      pluckNote(note);
+      const nextDelay = 1600 + Math.random() * 2200;
+      musicTimer = setTimeout(scheduleGuqin, nextDelay);
+    }
+
+    musicBtn.addEventListener('click', () => {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      isPlaying = !isPlaying;
+      if (isPlaying) {
+        musicBtn.textContent = '撫琴 · 鳴';
+        musicBtn.classList.add('active');
+        scheduleGuqin();
+      } else {
+        musicBtn.textContent = '撫琴 · 靜';
+        musicBtn.classList.remove('active');
+        clearTimeout(musicTimer);
+      }
+    });
+
+    // =========================================================
+    // 8. Scroll Reveal Observer
+    // =========================================================
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
