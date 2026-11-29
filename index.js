@@ -31,6 +31,8 @@ const ROUTE_ALIASES = {
   '/journey-to-the-west': '/pages/journey-to-the-west/',
   '/journey-to-the-west/': '/pages/journey-to-the-west/',
   '/xiyou': '/pages/journey-to-the-west/',
+  '/dashboard': '/pages/dashboard/',
+  '/dashboard/': '/pages/dashboard/',
 };
 
 function isAllowedPath(relPath) {
