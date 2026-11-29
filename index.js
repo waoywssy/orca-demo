@@ -1,6 +1,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
+const auth = require('./lib/auth');
 
 const port = Number(process.env.PORT || 3000);
 const rootDir = __dirname;
@@ -20,6 +21,8 @@ const MIME_TYPES = {
 };
 
 const ROUTE_ALIASES = {
+  '/login': '/pages/login/',
+  '/login/': '/pages/login/',
   '/water-margin': '/pages/water-margin/',
   '/water-margin/': '/pages/water-margin/',
   '/three-kingdoms': '/pages/three-kingdoms/',
@@ -31,7 +34,138 @@ const ROUTE_ALIASES = {
   '/journey-to-the-west': '/pages/journey-to-the-west/',
   '/journey-to-the-west/': '/pages/journey-to-the-west/',
   '/xiyou': '/pages/journey-to-the-west/',
+  '/dashboard': '/pages/dashboard/',
+  '/dashboard/': '/pages/dashboard/',
 };
+
+const MAX_BODY_BYTES = 10 * 1024;
+
+function sendJson(res, statusCode, data, headers = {}) {
+  res.writeHead(statusCode, {
+    'content-type': 'application/json; charset=utf-8',
+    'cache-control': 'no-store',
+    ...headers,
+  });
+  res.end(JSON.stringify(data));
+}
+
+function parseCookies(header = '') {
+  const cookies = {};
+  for (const part of header.split(';')) {
+    const index = part.indexOf('=');
+    if (index < 1) continue;
+    try {
+      cookies[part.slice(0, index).trim()] = decodeURIComponent(part.slice(index + 1).trim());
+    } catch {
+      // Ignore malformed cookies; they must not break the auth endpoint.
+    }
+  }
+  return cookies;
+}
+
+// shortcut: 未启 TLS 时不加 Secure；线上置 COOKIE_SECURE=1（或放到 HTTPS 反代之后）。
+function sessionCookie(token, maxAge) {
+  const secure = process.env.COOKIE_SECURE === '1' ? '; Secure' : '';
+  return `sid=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${maxAge}${secure}`;
+}
+
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    let size = 0;
+    const chunks = [];
+    let tooLarge = false;
+    req.on('data', (chunk) => {
+      if (tooLarge) return;
+      size += chunk.length;
+      if (size > MAX_BODY_BYTES) {
+        tooLarge = true;
+        reject(Object.assign(new Error('payload too large'), { status: 413 }));
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+    req.on('error', reject);
+  });
+}
+
+async function handleAuthApi(req, res, pathname) {
+  const cookies = parseCookies(req.headers.cookie);
+
+  if (pathname === '/api/auth/me') {
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      sendJson(res, 405, { error: '仅支持 GET' });
+      return;
+    }
+    const session = auth.getSession(cookies.sid);
+    sendJson(res, 200, { user: session ? { username: session.username } : null });
+    return;
+  }
+
+  if (req.method !== 'POST') {
+    sendJson(res, 405, { error: '仅支持 POST' });
+    return;
+  }
+
+  // 只收 JSON：简单表单无法带该头，天然挡住大部分 CSRF。
+  if (!/^application\/json(?:\s*;|\s*$)/i.test(req.headers['content-type'] || '')) {
+    sendJson(res, 415, { error: '请求需为 application/json' });
+    return;
+  }
+
+  if (pathname === '/api/auth/logout') {
+    auth.destroySession(cookies.sid);
+    sendJson(res, 200, { ok: true }, { 'set-cookie': sessionCookie('', 0) });
+    return;
+  }
+
+  let body;
+  try {
+    body = JSON.parse(await readBody(req));
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      sendJson(res, 400, { error: '请求格式错误' });
+      return;
+    }
+  } catch (err) {
+    sendJson(res, err.status || 400, { error: err.status ? '请求体过大' : '请求格式错误' });
+    return;
+  }
+
+  const username = typeof body.username === 'string' ? body.username.trim() : '';
+  const password = typeof body.password === 'string' ? body.password : '';
+
+  if (pathname === '/api/auth/register') {
+    const result = auth.register(username, password);
+    if (!result.ok) {
+      sendJson(res, 400, { error: result.error });
+      return;
+    }
+    sendJson(
+      res,
+      201,
+      { user: { username: result.username } },
+      { 'set-cookie': sessionCookie(auth.createSession(result.username), auth.SESSION_TTL_SECONDS) }
+    );
+    return;
+  }
+
+  if (pathname === '/api/auth/login') {
+    const result = auth.login(username, password, req.socket.remoteAddress || 'unknown');
+    if (!result.ok) {
+      sendJson(res, result.rateLimited ? 429 : 401, { error: result.error });
+      return;
+    }
+    sendJson(
+      res,
+      200,
+      { user: { username: result.username } },
+      { 'set-cookie': sessionCookie(result.token, auth.SESSION_TTL_SECONDS) }
+    );
+    return;
+  }
+
+  sendJson(res, 404, { error: 'Not found' });
+}
 
 function isAllowedPath(relPath) {
   if (relPath === 'index.html') return true;
@@ -44,6 +178,19 @@ function sendText(res, statusCode, message) {
 }
 
 const server = http.createServer((req, res) => {
+  const rawPath = ((req.url || '/').split('?')[0] || '/');
+  if (rawPath.startsWith('/api/auth/')) {
+    handleAuthApi(req, res, rawPath).catch((err) => {
+      if (res.headersSent) {
+        res.end();
+        return;
+      }
+      sendJson(res, 500, { error: '服务器错误' });
+      console.error('[auth]', err);
+    });
+    return;
+  }
+
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     sendText(res, 405, 'Method not allowed');
     return;

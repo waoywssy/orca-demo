@@ -164,6 +164,24 @@
       flex: 1;
     }
 
+    .entry {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 7px 20px;
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      color: var(--gold);
+      text-decoration: none;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .entry:hover {
+      color: var(--ink);
+      background: var(--gold);
+    }
+
     .cta {
       display: inline-flex;
       align-items: center;
@@ -199,6 +217,7 @@
       <div class="eyebrow">ORCA DEMO · 四卷合璧</div>
       <h1>四大名著</h1>
       <p class="lead">水泊忠义、三国谋阴、西行九九八十一难、太虚红楼一梦——四座独立织就的中国古风互动网页，于此汇聚成卷。</p>
+      <a class="entry" href="login">登录 · 注册</a>
     </header>
 
     <section class="grid" aria-label="四大名著专题列表">
@@ -244,6 +263,17 @@
         <div class="subtitle">太虛幻境</div>
         <p class="desc">玄墨素宣与褪色残红，薄命司金陵十二钗判词画册、诗词墨迹笺注、落花飞雪与古琴拨弦。</p>
         <div class="cta">步入幻境 <span aria-hidden="true">→</span></div>
+      </a>
+
+      <a class="card" href="pages/dashboard/index.html" style="--accent: #8fa88a;">
+        <div class="card-top">
+          <span class="index">附卷 · 度量</span>
+          <span class="seal" aria-hidden="true">數</span>
+        </div>
+        <h2>数据看板</h2>
+        <div class="subtitle">典籍数据</div>
+        <p class="desc">四部名著的章回数、人物规模与成书年代一屏对照：核心指标、条形对比、年代轴与分书明细表。</p>
+        <div class="cta">查看数据 <span aria-hidden="true">→</span></div>
       </a>
     </section>
   </main>
