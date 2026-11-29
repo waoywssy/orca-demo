@@ -9,6 +9,7 @@
 | 三國演義 · 謀與陰（三国演义） | `pages/three-kingdoms/index.html` | `/three-kingdoms` / `/sanguo.html` | `waoywssy/feat-three-kingdoms-ancient` |
 | 紅樓夢 · 太虛幻境（红楼梦） | `pages/red-chamber/index.html` | `/red-chamber` | `waoywssy/feat-dream-red-chamber` |
 | 西游记 · 九九八十一难（西游记） | `pages/journey-to-the-west/index.html` | `/journey-to-the-west` | `waoywssy/西游记风格的页面` |
+| 用户登录 · 卷籍簿 | `pages/login/index.html` | `/login` | 本模块新增 |
 
 ## 本地运行
 
@@ -18,3 +19,21 @@ node index.js
 ```
 
 也可直接在浏览器中打开根目录 `index.html` 或任意 `pages/*/index.html` 进行预览。
+登录页依赖接口，须通过 `node index.js` 启动后访问 <http://localhost:3000/login>。
+
+## 用户登录模块
+
+- 页面：`/login`，支持注册 / 登录 / 退出，登录态在页面间保持（HttpOnly Cookie，7 天）。
+- 逻辑：`lib/auth.js`（scrypt 加盐哈希、会话、失败限流、输入校验），接口在 `index.js` 中实现。
+- 接口：
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| `POST` | `/api/auth/register` | 注册并自动登录，`{ username, password }` |
+| `POST` | `/api/auth/login` | 登录并下发会话 Cookie |
+| `POST` | `/api/auth/logout` | 退出并清除 Cookie |
+| `GET` | `/api/auth/me` | 当前用户，未登录返回 `{ "user": null }` |
+
+- 用户数据存于 `data/users.json`（已加入 `.gitignore`，目录可用 `AUTH_DATA_DIR` 覆盖）。
+- 规则：用户名 3-24 位（中文/字母/数字/`_`/`-`），密码 8 至 200 位；同一 IP 10 分钟内失败 5 次后临时封禁。
+- 测试：`node --test test/`。

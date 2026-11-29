@@ -164,6 +164,24 @@
       flex: 1;
     }
 
+    .entry {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 7px 20px;
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      color: var(--gold);
+      text-decoration: none;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .entry:hover {
+      color: var(--ink);
+      background: var(--gold);
+    }
+
     .cta {
       display: inline-flex;
       align-items: center;
@@ -199,6 +217,7 @@
       <div class="eyebrow">ORCA DEMO · 四卷合璧</div>
       <h1>四大名著</h1>
       <p class="lead">水泊忠义、三国谋阴、西行九九八十一难、太虚红楼一梦——四座独立织就的中国古风互动网页，于此汇聚成卷。</p>
+      <a class="entry" href="login">登录 · 注册</a>
     </header>
 
     <section class="grid" aria-label="四大名著专题列表">
