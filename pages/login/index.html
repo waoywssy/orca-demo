@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0908" />
+  <title>登录 · 四大名著典籍画卷</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --ink: #0b0908;
+      --ink-card: rgba(22, 18, 16, 0.88);
+      --paper: #ebe2cf;
+      --muted: #a99d88;
+      --gold: #c7a15a;
+      --cinnabar: #b23225;
+      --line: rgba(199, 161, 90, 0.22);
+      --serif: "Noto Serif SC", "Songti SC", "STSong", serif;
+      --calligraphy: "Ma Shan Zheng", "Kaiti SC", "STKaiti", serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(178, 50, 37, 0.14), transparent 55%),
+        radial-gradient(ellipse at 85% 90%, rgba(199, 161, 90, 0.08), transparent 45%),
+        var(--ink);
+      color: var(--paper);
+      font-family: var(--serif);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      width: min(420px, 100%);
+      background: var(--ink-card);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 38px 32px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      position: relative;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(199, 161, 90, 0.1);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .seal {
+      position: absolute;
+      top: -14px;
+      right: 22px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      font-family: var(--calligraphy);
+      font-size: 18px;
+      color: #f4ecd8;
+      background: var(--cinnabar);
+      border-radius: 3px;
+      transform: rotate(6deg);
+      box-shadow: 0 4px 14px rgba(178, 50, 37, 0.45);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.34em;
+      color: var(--gold);
+      text-align: center;
+    }
+
+    h1 {
+      font-family: var(--calligraphy);
+      font-weight: 400;
+      font-size: 34px;
+      letter-spacing: 0.12em;
+      text-align: center;
+      margin: 6px 0 4px;
+    }
+
+    .lead {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 26px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .tabs button {
+      background: transparent;
+      border: 0;
+      padding: 10px 0;
+      font: inherit;
+      font-size: 13px;
+      letter-spacing: 0.24em;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .tabs button[aria-selected="true"] {
+      color: var(--ink);
+      background: linear-gradient(180deg, #d9b978, var(--gold));
+    }
+
+    .tabs button:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: -3px;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      margin-bottom: 16px;
+      font: inherit;
+      font-size: 14px;
+      color: var(--paper);
+      background: rgba(11, 9, 8, 0.7);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input::placeholder { color: rgba(169, 157, 136, 0.5); }
+
+    input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(199, 161, 90, 0.15);
+    }
+
+    .submit {
+      width: 100%;
+      padding: 12px;
+      font: inherit;
+      font-size: 14px;
+      letter-spacing: 0.3em;
+      color: var(--ink);
+      background: linear-gradient(180deg, #d9b978, var(--gold));
+      border: 0;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: filter 0.2s ease;
+    }
+
+    .submit:hover:not(:disabled) { filter: brightness(1.08); }
+    .submit:disabled { filter: grayscale(0.5); cursor: progress; opacity: 0.7; }
+
+    .submit:focus-visible {
+      outline: 2px solid var(--paper);
+      outline-offset: 2px;
+    }
+
+    .message {
+      min-height: 22px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      margin: 14px 0 0;
+      text-align: center;
+      color: var(--cinnabar);
+    }
+
+    .message[data-kind="ok"] { color: #7fa86a; }
+
+    .hint {
+      font-size: 11px;
+      color: rgba(169, 157, 136, 0.7);
+      text-align: center;
+      letter-spacing: 0.06em;
+      margin-top: 4px;
+    }
+
+    .session { text-align: center; }
+
+    .session .who {
+      font-family: var(--calligraphy);
+      font-size: 26px;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .session p {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 22px;
+    }
+
+    .ghost {
+      display: inline-block;
+      padding: 9px 22px;
+      font: inherit;
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      color: var(--paper);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ghost:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+
+    .ghost:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(235, 226, 207, 0.08);
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+    }
+
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="seal" aria-hidden="true">籍</span>
+    <div class="eyebrow">ORCA DEMO · 卷籍簿</div>
+    <h1>登入卷籍</h1>
+    <p class="lead">登录后即可在四卷之间留下你的印记</p>
+
+    <section id="auth-view" hidden>
+      <div class="tabs" role="tablist" aria-label="登录或注册">
+        <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="form">登录</button>
+        <button type="button" role="tab" id="tab-register" aria-selected="false" aria-controls="form">注册</button>
+      </div>
+
+      <form id="form" novalidate>
+        <label for="username">用户名</label>
+        <input id="username" name="username" autocomplete="username" placeholder="3-24 位中文、字母、数字或 _ -" required />
+        <label for="password">密码</label>
+        <input id="password" name="password" type="password" placeholder="至少 8 位" required />
+        <button class="submit" type="submit" id="submit">登 录</button>
+      </form>
+
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+      <p class="hint" id="hint"></p>
+    </section>
+
+    <section class="session" id="session-view" hidden>
+      <div class="who" id="session-name"></div>
+      <p>卷籍已启，欢迎归来。</p>
+      <button class="ghost" type="button" id="logout">退出登录</button>
+      <p class="message" id="session-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <footer><a href="../../index.html">← 返回典籍画卷</a></footer>
+  </main>
+
+  <script>
+    const form = document.getElementById('form');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const submitButton = document.getElementById('submit');
+    const message = document.getElementById('message');
+    const hint = document.getElementById('hint');
+    const authView = document.getElementById('auth-view');
+    const sessionView = document.getElementById('session-view');
+    const sessionName = document.getElementById('session-name');
+    const sessionMessage = document.getElementById('session-message');
+    const tabs = [document.getElementById('tab-login'), document.getElementById('tab-register')];
+
+    let mode = 'login';
+
+    function setMode(next) {
+      mode = next;
+      tabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.id === 'tab-' + next)));
+      submitButton.textContent = next === 'login' ? '登 录' : '注 册';
+      hint.textContent = next === 'login' ? '' : '注册成功后自动登录';
+      setMessage('');
+      passwordInput.setAttribute('autocomplete', next === 'login' ? 'current-password' : 'new-password');
+    }
+
+    function setMessage(text, kind) {
+      message.textContent = text;
+      if (kind) message.dataset.kind = kind;
+      else delete message.dataset.kind;
+    }
+
+    function showSession(user) {
+      authView.hidden = Boolean(user);
+      sessionView.hidden = !user;
+      sessionName.textContent = user ? user.username : '';
+    }
+
+    async function api(path, body) {
+      const response = await fetch('/api/auth/' + path, {
+        method: body ? 'POST' : 'GET',
+        credentials: 'same-origin',
+        headers: body ? { 'content-type': 'application/json' } : {},
+        body: body ? JSON.stringify(body) : undefined,
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || '网络异常，请稍后再试');
+      return data;
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+      if (!username || !password) {
+        setMessage('请输入用户名和密码');
+        return;
+      }
+
+      submitButton.disabled = true;
+      setMessage('');
+      try {
+        const data = await api(mode, { username, password });
+        passwordInput.value = '';
+        showSession(data.user);
+      } catch (error) {
+        setMessage(error.message);
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+
+    tabs.forEach((tab) => tab.addEventListener('click', () => setMode(tab.id.slice(4))));
+
+    document.getElementById('logout').addEventListener('click', async (event) => {
+      event.currentTarget.disabled = true;
+      try {
+        await api('logout', {});
+        showSession(null);
+        setMode('login');
+      } catch (error) {
+        sessionMessage.textContent = error.message;
+      } finally {
+        event.currentTarget.disabled = false;
+      }
+    });
+
+    api('me')
+      .then((data) => showSession(data.user))
+      .catch(() => {
+        showSession(null);
+        setMessage('登录服务未启动，请运行 node index.js 后重试');
+      });
+  </script>
+</body>
+</html>
