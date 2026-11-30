@@ -9,6 +9,8 @@
 | 三國演義 · 謀與陰（三国演义） | `pages/three-kingdoms/index.html` | `/three-kingdoms` / `/sanguo.html` | `waoywssy/feat-three-kingdoms-ancient` |
 | 紅樓夢 · 太虛幻境（红楼梦） | `pages/red-chamber/index.html` | `/red-chamber` | `waoywssy/feat-dream-red-chamber` |
 | 西游记 · 九九八十一难（西游记） | `pages/journey-to-the-west/index.html` | `/journey-to-the-west` | `waoywssy/西游记风格的页面` |
+| 封神演義 · 封神榜（封神演义） | `pages/fengshen/index.html` | `/fengshen` | `waoywssy/封神演义` |
+| 笑林广记 · 灯下夜话（笑林广记） | `pages/xiaolin-guangji/index.html` | `/xiaolin-guangji` | `waoywssy/笑林广记` |
 | 典籍数据看板（四书对照） | `pages/dashboard/index.html` | `/dashboard` | `waoywssy/feat-data-dashboard-skipped` |
 | 用户登录 · 卷籍簿 | `pages/login/index.html` | `/login` | `waoywssy/feature-user-login-module` |
 

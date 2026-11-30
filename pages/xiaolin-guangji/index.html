@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#131009"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23131009'/%3E%3Ctext x='32' y='48' font-size='42' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E7%AC%91%3C/text%3E%3C/svg%3E">
+<title>笑林广记 · 灯下夜话</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#131009;--panel:#191408;--paper:#efe4c8;--paper-dim:#cdc0a2;--muted:#9a8d70;
+  --gold:#f2c14e;--gold-soft:#d9a94a;--red:#b8432e;--line:rgba(242,193,78,.16);
+  --serif:'Noto Serif SC',serif;--calligraphy:'Ma Shan Zheng',cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--serif);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+/* 纸面颗粒 */
+.grain{position:fixed;inset:0;z-index:10;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E")}
+
+/* ============ 导航 ============ */
+.nav{position:absolute;z-index:5;left:0;right:0;top:0;padding:29px 5.5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f2c14e1a}
+.brand{display:flex;align-items:center;gap:13px;letter-spacing:.23em;font-size:12px}
+.seal{width:35px;height:35px;border:1px solid var(--red);color:#d98868;display:grid;place-items:center;font-size:18px;line-height:1;transform:rotate(-4deg)}
+.navlinks{display:flex;gap:38px;font-size:12px;letter-spacing:.18em;color:#d2c5a5}
+.navlinks a{transition:color .3s}
+.navlinks a:hover,.navlinks a.act{color:var(--gold)}
+.quip-btn{border:1px solid #efe4c849;padding:9px 14px;background:transparent;color:var(--paper);font:inherit;font-size:11px;letter-spacing:.1em;cursor:pointer;transition:border-color .3s,color .3s}
+.quip-btn:hover{border-color:var(--gold);color:var(--gold)}
+.nav-start{display:flex;align-items:center;gap:30px;flex:1 1 0}
+.nav-end{display:flex;justify-content:flex-end;flex:1 1 0}
+.back{font-size:11px;letter-spacing:.14em;color:#d2c5a5;padding-bottom:3px;border-bottom:1px solid transparent;white-space:nowrap;transition:color .3s,border-color .3s}
+.back:hover{color:var(--gold);border-bottom-color:var(--gold-soft)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ============ 首屏 ============ */
+.hero{min-height:800px;height:100svh;max-height:1080px;position:relative;overflow:hidden;background:
+  radial-gradient(ellipse at 74% 20%,rgba(242,193,78,.11),transparent 42%),
+  radial-gradient(ellipse at 10% 90%,rgba(184,67,46,.09),transparent 46%),
+  linear-gradient(180deg,#1a150a 0%,#221a0d 34%,#2a2012 58%,#131009 100%)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#131009f0 0%,#131009b3 30%,transparent 75%),linear-gradient(0deg,#131009 0%,transparent 30%)}
+.hero-ghost{position:absolute;right:-4%;top:44%;transform:translateY(-50%);z-index:1;font-family:var(--calligraphy);font-size:min(52vw,620px);line-height:.8;color:var(--gold);opacity:.055;pointer-events:none}
+.lanterns{position:absolute;right:16%;top:0;z-index:2;width:300px;opacity:.9}
+.lantern-swing{transform-origin:top center;animation:sway 5.2s ease-in-out infinite}
+.lantern-swing.l2{animation-duration:6.4s;animation-delay:-1.8s}
+.lantern-swing.l3{animation-duration:5.8s;animation-delay:-3.1s}
+@keyframes sway{0%,100%{transform:rotate(-2.6deg)}50%{transform:rotate(2.6deg)}}
+.hero-copy{z-index:3;position:absolute;top:50%;left:12.5%;transform:translateY(-44%);max-width:680px}
+.eyebrow{font-size:11px;letter-spacing:.42em;color:#dfc07a;display:flex;align-items:center;gap:14px}
+.eyebrow:before{content:"";width:34px;height:1px;background:var(--red)}
+h1{font-family:var(--calligraphy);font-weight:400;font-size:clamp(76px,11vw,136px);letter-spacing:.08em;line-height:1.12;margin:25px 0 18px;text-shadow:0 8px 40px #0009;white-space:nowrap}
+.subtitle{font-size:18px;letter-spacing:.32em;color:#d3c5a4;margin:0 0 16px}
+.desc{font-size:13px;color:#b0a283;letter-spacing:.1em;line-height:2}
+.actions{display:flex;align-items:center;gap:28px;margin-top:42px}
+.primary{padding:15px 28px;background:var(--red);font-size:12px;letter-spacing:.22em;transition:.3s;box-shadow:0 8px 30px #b8432e33}
+.primary:hover{background:#cf5c3c;transform:translateY(-3px)}
+.text-link{font-size:12px;letter-spacing:.17em;color:#ddd0b2;border-bottom:1px solid #bba881;padding-bottom:8px}
+.hero-seal{position:absolute;right:12%;top:38%;z-index:3;border:1px solid #d9836a99;color:#dd8c6a;padding:12px 10px;font:24px var(--calligraphy);writing-mode:vertical-rl;letter-spacing:.18em;transform:rotate(5deg)}
+.vertical{position:absolute;right:5.5%;bottom:14%;writing-mode:vertical-rl;z-index:3;font-size:10px;letter-spacing:.35em;color:#d0c2a0;display:flex;align-items:center;gap:18px}
+.vertical:after{content:"";height:64px;width:1px;background:var(--gold-soft)}
+.scroll{position:absolute;bottom:35px;left:50%;z-index:3;transform:translateX(-50%);font-size:9px;letter-spacing:.35em;color:#c6b996;display:flex;align-items:center;gap:13px}
+.scroll:before{content:"";width:1px;height:38px;background:var(--gold-soft)}
+
+/* ============ 通用章节 ============ */
+section{position:relative}
+.section-index{font-size:10px;color:var(--gold);letter-spacing:.3em}
+.section-heading{text-align:center;margin-bottom:62px}
+.section-heading h2{font-family:var(--calligraphy);font-weight:400;font-size:52px;letter-spacing:.1em;margin:12px 0}
+.section-heading p{font-size:12px;color:#a3967b;letter-spacing:.2em}
+
+/* ============ 卷一 · 缘起 ============ */
+.origin{padding:145px 12.5% 150px;display:grid;grid-template-columns:1fr 1.1fr;gap:12%;align-items:center;background:radial-gradient(ellipse at 10% 60%,rgba(184,67,46,.12),transparent 40%)}
+.origin h2{font-family:var(--calligraphy);font-weight:400;font-size:48px;line-height:1.5;letter-spacing:.1em;margin:22px 0}
+.origin-copy{color:#b0a283;font-size:14px;line-height:2.3;letter-spacing:.06em}
+.origin-copy strong{color:#e6d6b4;font-weight:500}
+.redline{width:48px;height:2px;background:var(--red);margin:28px 0}
+.stat{display:flex;gap:38px;margin-top:36px}
+.stat-item b{font:38px var(--calligraphy);color:var(--paper);display:block}
+.stat-item span{font-size:10px;letter-spacing:.2em;color:#8e8267}
+
+/* ============ 卷二 · 十二部 ============ */
+.volumes{padding:120px 8% 140px;background:var(--panel);border-top:1px solid #efe4c81a;border-bottom:1px solid #efe4c81a}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);max-width:1200px;margin:auto;gap:1px;background:#efe4c226;border:1px solid #efe4c226}
+.card{min-height:200px;background:var(--panel);padding:26px 24px;position:relative;transition:.45s;overflow:hidden}
+.card:hover{background:#251d0f;transform:translateY(-6px);z-index:1}
+.card:after{content:attr(data-mark);position:absolute;right:12px;bottom:-26px;font:86px var(--calligraphy);color:#f2c14e0a;transition:.4s}
+.card:hover:after{color:#f2c14e17;transform:translateY(-8px)}
+.card h3{font-family:var(--calligraphy);font-weight:400;font-size:30px;margin:14px 0 6px;color:#eadcbd}
+.card p{font-size:12px;color:#a89a7d;line-height:1.9;margin-top:12px;max-width:230px}
+.card .bnum{font-size:10px;letter-spacing:.24em;color:#b99a55}
+
+/* ============ 卷三 · 笑谈（翻卡） ============ */
+.jokes{padding:120px 8% 130px}
+.ji-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:1px;background:var(--line);border:1px solid var(--line);max-width:1240px;margin:auto}
+.ji{position:relative;height:380px;background:linear-gradient(160deg,#1b160b,#0f0c06);overflow:hidden;cursor:pointer;transition:background .6s}
+.ji::after{content:"";position:absolute;left:0;top:0;width:2px;height:100%;background:var(--gold);transform:scaleY(0);transform-origin:top;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.ji:hover::after,.ji.on::after{transform:scaleY(1)}
+.ji-face{position:absolute;inset:0;padding:clamp(22px,2.6vw,32px);transition:opacity .55s,transform .65s cubic-bezier(.2,.7,.2,1)}
+.ji-front{display:flex;flex-direction:column;justify-content:space-between}
+.ji-ghost{position:absolute;right:-10px;bottom:-34px;font-family:var(--calligraphy);font-size:170px;font-weight:900;line-height:.8;color:#f2c14e;opacity:.045;pointer-events:none;transition:transform 1.2s ease,opacity .8s}
+.ji:hover .ji-ghost{transform:rotate(-6deg) scale(1.08);opacity:.08}
+.ji-idx{font-size:11px;letter-spacing:.4em;color:#c8a352}
+.ji-front h3{font-size:clamp(26px,2.9vw,34px);font-weight:600;letter-spacing:.14em;color:#eadcbd}
+.ji-line{margin-top:10px;font-size:13px;letter-spacing:.22em;color:#c0b08c}
+.ji-hint{font-size:10px;letter-spacing:.3em;color:#877a5e}
+.ji-back{opacity:0;transform:translateY(14px);pointer-events:none;display:flex;flex-direction:column;gap:12px}
+.ji.on .ji-front{opacity:0;transform:translateY(-14px)}
+.ji.on .ji-back{opacity:1;transform:none}
+@media(hover:hover){
+  .ji:hover .ji-front{opacity:0;transform:translateY(-14px)}
+  .ji:hover .ji-back{opacity:1;transform:none}
+}
+.ji-btn{position:absolute;inset:0;z-index:3;width:100%;height:100%;margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.ji-btn:focus-visible{outline-offset:-6px}
+.ji-back h4{margin:0;font-size:19px;font-weight:600;letter-spacing:.2em;color:var(--gold)}
+.ji-note{margin:0;font-size:12.5px;line-height:1.95;color:#c2b391;letter-spacing:.05em}
+.ji-orig{margin:0;font-size:13px;line-height:1.95;color:#e3d2a8;letter-spacing:.05em}
+.ji-orig q{font-style:normal}
+.ji-orig q::before{content:"「"}.ji-orig q::after{content:"」"}
+.ji-lab{display:inline-block;margin-right:.7em;padding:0 .55em;border:1px solid #f2c14e59;color:var(--gold);font-size:10.5px;line-height:1.7;letter-spacing:.2em;vertical-align:1px}
+.ji-tag{margin-top:auto;font-size:10.5px;letter-spacing:.34em;color:#c8a352;border-top:1px solid #f2c14e29;padding-top:10px}
+
+/* ============ 卷四 · 笔法 ============ */
+.craft{padding:120px 8% 130px;background:var(--panel);border-top:1px solid #efe4c81a}
+.craft-grid{display:grid;grid-template-columns:repeat(4,1fr);max-width:1200px;margin:auto;gap:22px}
+.craft-card{border:1px solid var(--line);background:rgba(19,16,9,.55);padding:30px 24px;position:relative;transition:.45s}
+.craft-card:hover{transform:translateY(-5px);border-color:#f2c14e4d}
+.craft-card .mark{font-family:var(--calligraphy);font-size:44px;color:var(--gold);line-height:1;display:block;margin-bottom:18px}
+.craft-card h3{font-size:18px;font-weight:600;letter-spacing:.2em;margin-bottom:12px;color:#eadcbd}
+.craft-card p{font-size:12.5px;color:#a89a7d;line-height:2;margin:0}
+.targets{max-width:860px;margin:64px auto 0;text-align:center;font-size:13px;line-height:2.2;color:#b0a283;letter-spacing:.08em;padding:0 6%}
+.targets strong{color:#e6d6b4;font-weight:500}
+.craft-verdict{margin:44px auto 0;text-align:center;font-size:clamp(18px,2.2vw,26px);letter-spacing:.16em;color:var(--gold);font-weight:600}
+
+/* ============ 终章 ============ */
+.finale{min-height:520px;padding:130px 12.5%;display:flex;align-items:center;background:linear-gradient(180deg,#131009 0%,#1d160a 55%,#131009 100%)}
+.finale-inner{max-width:640px}
+.finale h2{font-family:var(--calligraphy);font-weight:400;font-size:clamp(52px,7vw,92px);letter-spacing:.12em;line-height:1.2;margin:22px 0}
+.finale p{max-width:540px;color:#b0a283;line-height:2.2;font-size:14px;letter-spacing:.06em}
+.finale .primary{display:inline-block;margin-top:26px}
+
+/* ============ 抖包袱 ============ */
+.quip-toast{position:fixed;left:50%;bottom:34px;z-index:20;transform:translateX(-50%) translateY(16px);max-width:min(520px,86vw);padding:16px 26px;background:#211a0ce8;border:1px solid #f2c14e59;color:#ecdcb2;font-size:13.5px;line-height:1.9;letter-spacing:.06em;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;box-shadow:0 14px 40px #000a}
+.quip-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.quip-toast .from{display:block;margin-top:8px;font-size:10px;letter-spacing:.3em;color:#c8a352}
+
+/* ============ 页脚 ============ */
+.footer{padding:35px 5.5%;border-top:1px solid #efe4c81a;display:flex;justify-content:space-between;color:#716a58;font-size:10px;letter-spacing:.18em}
+.footer span:last-child{color:var(--red)}
+.source{max-width:900px;margin:0 auto;padding:34px 6% 30px;text-align:center;font-size:11.5px;line-height:2.1;letter-spacing:.08em;color:#8e8267}
+.source a{color:#b99a55;border-bottom:1px solid #b99a5566;transition:color .3s}
+.source a:hover{color:var(--gold)}
+
+/* ============ 入场动画 ============ */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:none}
+.card.reveal,.craft-card.reveal{transition:opacity .8s,transform .45s,background .45s,border-color .45s}
+.card.reveal.visible:hover{transform:translateY(-6px)}
+.craft-card.reveal.visible:hover{transform:translateY(-5px)}
+
+@media(max-width:1080px){.craft-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.cards{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){
+  .nav{padding:20px 6%}.navlinks{display:none}.nav-start,.nav-end{flex:0 0 auto}.nav-start{gap:14px}
+  .hero{min-height:700px;height:94svh}
+  .lanterns{right:6%;width:190px;opacity:.6}
+  .hero-ghost{right:-14%;font-size:64vw}
+  .hero-copy{left:8%;right:7%;top:53%}
+  h1{font-size:clamp(70px,19vw,110px);margin:20px 0}
+  .subtitle{font-size:14px}.desc{font-size:11px}
+  .hero-seal{right:8%;top:31%;font-size:18px}
+  .vertical{right:4%;bottom:14%}
+  .origin{padding:90px 8%;display:block}
+  .origin h2{font-size:40px}
+  .origin-copy{margin-top:48px}
+  .stat{gap:22px}.stat-item b{font-size:31px}
+  .volumes{padding:90px 6%}
+  .section-heading h2{font-size:43px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .card{padding:20px 16px;min-height:170px}
+  .card h3{font-size:26px}.card p{font-size:11px}
+  .jokes{padding:90px 6%}
+  .ji{height:380px}
+  .craft{padding:90px 6%}
+  .craft-grid{grid-template-columns:1fr}
+  .finale{padding:95px 8%}
+  .finale h2{font-size:48px}
+  .footer{gap:15px;flex-wrap:wrap}
+  .scroll{bottom:18px}
+}
+@media(max-width:480px){.back-long{display:none}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .lantern-swing{animation:none}
+  .reveal{opacity:1;transform:none}
+}
+</style></head>
+<body><div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-start">
+    <a class="brand" href="#top"><span class="seal" aria-hidden="true">笑</span><span>笑林广记</span></a>
+    <a class="back" href="../../index.html" aria-label="返回典籍画卷">← 返回<span class="back-long">典籍画卷</span></a>
+  </div>
+  <nav class="navlinks" aria-label="页面导航">
+    <a href="#origin">缘起</a><a href="#volumes">十二部</a><a href="#jokes">笑谈</a><a href="#craft">笔法</a>
+  </nav>
+  <div class="nav-end">
+    <button class="quip-btn" id="quip" type="button">♪ &nbsp;抖个包袱</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <span class="hero-ghost" aria-hidden="true">笑</span>
+  <svg class="lanterns" viewBox="0 0 300 260" aria-hidden="true">
+    <g class="lantern-swing">
+      <line x1="80" y1="0" x2="80" y2="46" stroke="#d9a94a" stroke-width="1.4" stroke-opacity=".6"/>
+      <ellipse cx="80" cy="92" rx="34" ry="42" fill="#c9452b" fill-opacity=".82"/>
+      <ellipse cx="80" cy="92" rx="22" ry="42" fill="none" stroke="#f2c14e" stroke-opacity=".28" stroke-width="1.6"/>
+      <line x1="80" y1="50" x2="80" y2="134" stroke="#f2c14e" stroke-opacity=".35" stroke-width="1.2"/>
+      <rect x="66" y="46" width="28" height="7" rx="2" fill="#8c2c1c"/>
+      <rect x="66" y="131" width="28" height="7" rx="2" fill="#8c2c1c"/>
+      <circle cx="80" cy="92" r="5" fill="#ffd98a"/>
+    </g>
+    <g class="lantern-swing l2">
+      <line x1="170" y1="0" x2="170" y2="26" stroke="#d9a94a" stroke-width="1.4" stroke-opacity=".5"/>
+      <ellipse cx="170" cy="64" rx="26" ry="32" fill="#a83722" fill-opacity=".66"/>
+      <ellipse cx="170" cy="64" rx="16" ry="32" fill="none" stroke="#f2c14e" stroke-opacity=".24" stroke-width="1.4"/>
+      <rect x="159" y="28" width="22" height="6" rx="2" fill="#7c2517"/>
+      <rect x="159" y="94" width="22" height="6" rx="2" fill="#7c2517"/>
+      <circle cx="170" cy="64" r="4" fill="#ffd98a" fill-opacity=".85"/>
+    </g>
+    <g class="lantern-swing l3">
+      <line x1="234" y1="0" x2="234" y2="16" stroke="#d9a94a" stroke-width="1.2" stroke-opacity=".4"/>
+      <ellipse cx="234" cy="46" rx="19" ry="24" fill="#96301d" fill-opacity=".52"/>
+      <circle cx="234" cy="46" r="3" fill="#ffd98a" fill-opacity=".7"/>
+    </g>
+  </svg>
+  <div class="hero-copy">
+    <div class="eyebrow">清 · 游戏主人 纂辑</div>
+    <h1>笑林广记</h1>
+    <p class="subtitle">十二部 · 短小精悍</p>
+    <p class="desc">一部收尽市井机锋的笑话总集。<br>灯下一卷，笑罢方知：引人发噱处，皆是世情。</p>
+    <div class="actions">
+      <a class="primary" href="#origin">开卷一笑 &nbsp; ↗</a>
+      <a class="text-link" href="#jokes">直接看笑话</a>
+    </div>
+  </div>
+  <div class="hero-seal">灯下夜话</div>
+  <div class="vertical">笑一笑 · 十年少</div>
+  <div class="scroll">向下开卷</div>
+</section>
+
+<section class="origin" id="origin">
+  <div class="reveal">
+    <span class="section-index">卷一 · 缘起</span>
+    <h2>笑，是市井<br>最老的手艺。</h2>
+    <div class="redline"></div>
+    <p class="origin-copy">《笑林广记》是一部清代笑话集，署名<strong>「游戏主人」纂辑</strong>，一说作者为程世爵。<br>书中多取材于明清笑话，冯梦龙的《笑府》是它的基础。<br>把市井的机锋、酸秀才的迂腐、守财奴的算计，<br>一并收进这本<strong>「笑的账簿」</strong>。</p>
+  </div>
+  <div class="reveal">
+    <p class="origin-copy">全书分十二部，官场衙门、僧道医卜、柴米油盐，无一不可入笑；文字多是文言夹着吴语白话，一则一笑，短小精悍。书中另有不少市井荤笑话，本页只选了适合灯下共读的几则。灯下翻开此书的人换了一代又一代，笑声却始终耳熟——<strong>因为笑话里笑的从来不是某个人，而是人和人之间那点剪不断的心思。</strong></p>
+    <div class="stat">
+      <div class="stat-item"><b>12</b><span>部分类</span></div>
+      <div class="stat-item"><b>826</b><span>则（维基文库本）</span></div>
+      <div class="stat-item"><b>6</b><span>则本页选读</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="volumes" id="volumes">
+  <div class="section-heading reveal">
+    <span class="section-index">卷二 · 十二部书目</span>
+    <h2>众笑之林</h2>
+    <p>十二门类 · 各有各的笑法 · 篇数据维基文库本</p>
+  </div>
+  <div class="cards">
+    <article class="card reveal" data-mark="官"><span class="bnum">第一部 · 61 则</span><h3>古艳部</h3><p>官职科名的笑话：贪官、监生、衙门隐语。</p></article>
+    <article class="card reveal" data-mark="酸"><span class="bnum">第二部 · 80 则</span><h3>腐流部</h3><p>教官、秀才、道学先生的迂腐酸气。</p></article>
+    <article class="card reveal" data-mark="医"><span class="bnum">第三部 · 73 则</span><h3>术业部</h3><p>郎中、算命先生等靠手艺吃饭的人。</p></article>
+    <article class="card reveal" data-mark="形"><span class="bnum">第四部 · 105 则</span><h3>形体部</h3><p>胡须、身材、相貌，拿形体来打趣。</p></article>
+    <article class="card reveal" data-mark="拗"><span class="bnum">第五部 · 91 则</span><h3>殊禀部</h3><p>性情特异者：痴呆、健忘、性急、执拗。</p></article>
+    <article class="card reveal" data-mark="闺"><span class="bnum">第六部 · 88 则</span><h3>闺风部</h3><p>闺阁夫妇、婚嫁之间的笑谈。</p></article>
+    <article class="card reveal" data-mark="讳"><span class="bnum">第七部 · 64 则</span><h3>世讳部</h3><p>帮闲食客奉承富贵人家的种种嘴脸。</p></article>
+    <article class="card reveal" data-mark="僧"><span class="bnum">第八部 · 43 则</span><h3>僧道部</h3><p>和尚道士的凡心与口腹。</p></article>
+    <article class="card reveal" data-mark="吝"><span class="bnum">第九部 · 67 则</span><h3>贪吝部</h3><p>吝啬鬼的百般算计，不留客，不留饭。</p></article>
+    <article class="card reveal" data-mark="穷"><span class="bnum">第十部 · 37 则</span><h3>贫窭部</h3><p>穷人家的窘迫与自嘲。</p></article>
+    <article class="card reveal" data-mark="刺"><span class="bnum">第十一部 · 56 则</span><h3>讥刺部</h3><p>讥讽世态人情，中人、媒人、朝奉都在内。</p></article>
+    <article class="card reveal" data-mark="误"><span class="bnum">第十二部 · 61 则</span><h3>谬误部</h3><p>错听、错认、错用，一本正经地办错事。</p></article>
+  </div>
+</section>
+
+<section class="jokes" id="jokes">
+  <div class="section-heading reveal">
+    <span class="section-index">卷三 · 笑谈六则</span>
+    <h2>抖包袱</h2>
+    <p>原文据维基文库本 · 「大意」为白话概述 · 悬停、点按或按 Enter 翻开</p>
+  </div>
+  <div class="ji-grid">
+    <article class="ji reveal" data-quip="有钱者生，无钱者死。">
+      <div class="ji-face ji-front">
+        <span class="ji-idx">谈一 · 古艳部</span>
+        <span class="ji-ghost" aria-hidden="true">官</span>
+        <div><h3>贪官</h3><p class="ji-line">茄树养不活，埋钱就能活</p></div>
+        <span class="ji-hint">翻 看 包 袱 底</span>
+      </div>
+      <div class="ji-face ji-back" id="ji-1-back">
+        <h4>贪官</h4>
+        <p class="ji-note"><span class="ji-lab">大意</span>农夫的茄树总养不活，向老菜农讨主意。老菜农说：每棵树下埋一文钱就活。农夫问为什么，答：</p>
+        <p class="ji-orig"><span class="ji-lab">原文</span><q>有钱者生，无钱者死。</q></p>
+        <span class="ji-tag">出自 古艳部 · 《贪官》</span>
+      </div>
+      <button class="ji-btn" type="button" aria-expanded="false" aria-controls="ji-1-back"><span class="sr-only">翻开《贪官》的包袱底</span></button>
+    </article>
+
+    <article class="ji reveal" data-quip="烦到大王处通禀，说十年前做放屁文章的秀才又来了。">
+      <div class="ji-face ji-front">
+        <span class="ji-idx">谈二 · 腐流部</span>
+        <span class="ji-ghost" aria-hidden="true">颂</span>
+        <div><h3>颂屁</h3><p class="ji-line">一篇颂词，换阳寿十二年</p></div>
+        <span class="ji-hint">翻 看 包 袱 底</span>
+      </div>
+      <div class="ji-face ji-back" id="ji-2-back">
+        <h4>颂屁</h4>
+        <p class="ji-note"><span class="ji-lab">大意</span>读书人死后见阎王，正赶上阎王放了个屁，他当场献上颂词，把屁夸成丝竹之声、麝兰之气。阎王大喜，准他多活一纪（十二年）。十二年后他再赴阴司，对守门的说：</p>
+        <p class="ji-orig"><span class="ji-lab">原文</span><q>烦到大王处通禀，说十年前做放屁文章的秀才又来了。</q></p>
+        <span class="ji-tag">出自 腐流部 · 《颂屁》</span>
+      </div>
+      <button class="ji-btn" type="button" aria-expanded="false" aria-controls="ji-2-back"><span class="sr-only">翻开《颂屁》的包袱底</span></button>
+    </article>
+
+    <article class="ji reveal" data-quip="第一局我不曾赢，第二局他不曾输，第三局我本等要和，他不肯罢了。">
+      <div class="ji-face ji-front">
+        <span class="ji-idx">谈三 · 术业部</span>
+        <span class="ji-ghost" aria-hidden="true">棋</span>
+        <div><h3>讳输棋</h3><p class="ji-line">三盘都要体面</p></div>
+        <span class="ji-hint">翻 看 包 袱 底</span>
+      </div>
+      <div class="ji-face ji-back" id="ji-3-back">
+        <h4>讳输棋</h4>
+        <p class="ji-note"><span class="ji-lab">大意</span>一个自以为棋艺高的人，跟人连输三局。次日有人问他战况，他说下了三局；再问胜负，他答：</p>
+        <p class="ji-orig"><span class="ji-lab">原文</span><q>第一局我不曾赢，第二局他不曾输，第三局我本等要和，他不肯罢了。</q></p>
+        <span class="ji-tag">出自 术业部 · 《讳输棋》</span>
+      </div>
+      <button class="ji-btn" type="button" aria-expanded="false" aria-controls="ji-3-back"><span class="sr-only">翻开《讳输棋》的包袱底</span></button>
+    </article>
+
+    <article class="ji reveal" data-quip="汝快持肉回去，待我与他对立看。">
+      <div class="ji-face ji-front">
+        <span class="ji-idx">谈四 · 殊禀部</span>
+        <span class="ji-ghost" aria-hidden="true">刚</span>
+        <div><h3>刚执</h3><p class="ji-line">父子俩，谁也不让谁</p></div>
+        <span class="ji-hint">翻 看 包 袱 底</span>
+      </div>
+      <div class="ji-face ji-back" id="ji-4-back">
+        <h4>刚执</h4>
+        <p class="ji-note"><span class="ji-lab">大意</span>父子性子都硬，从不让人。父亲留了客人吃饭，叫儿子进城买肉。儿子出城门时迎面撞上一个人，两边谁也不让，直挺挺对站了许久。父亲找来，对儿子说：</p>
+        <p class="ji-orig"><span class="ji-lab">原文</span><q>汝快持肉回去，待我与他对立看。</q></p>
+        <span class="ji-tag">出自 殊禀部 · 《刚执》</span>
+      </div>
+      <button class="ji-btn" type="button" aria-expanded="false" aria-controls="ji-4-back"><span class="sr-only">翻开《刚执》的包袱底</span></button>
+    </article>
+
+    <article class="ji reveal" data-quip="啐！我说差了，正是梦公死了一千年。">
+      <div class="ji-face ji-front">
+        <span class="ji-idx">谈五 · 世讳部</span>
+        <span class="ji-ghost" aria-hidden="true">梦</span>
+        <div><h3>活千年</h3><p class="ji-line">梦里夸你活一千年</p></div>
+        <span class="ji-hint">翻 看 包 袱 底</span>
+      </div>
+      <div class="ji-face ji-back" id="ji-5-back">
+        <h4>活千年</h4>
+        <p class="ji-note"><span class="ji-lab">大意</span>门客对贵人说：昨夜梦见您活了一千年。贵人嫌不吉利：梦里活，岂不是要死？门客立刻改口：</p>
+        <p class="ji-orig"><span class="ji-lab">原文</span><q>啐！我说差了，正是梦公死了一千年。</q></p>
+        <span class="ji-tag">出自 世讳部 · 《活千年》</span>
+      </div>
+      <button class="ji-btn" type="button" aria-expanded="false" aria-controls="ji-5-back"><span class="sr-only">翻开《活千年》的包袱底</span></button>
+    </article>
+
+    <article class="ji reveal" data-quip="忽小者叫云：「阿哥多看了一眼。」父曰：「咸杀了他。」">
+      <div class="ji-face ji-front">
+        <span class="ji-idx">谈六 · 贪吝部</span>
+        <span class="ji-ghost" aria-hidden="true">咸</span>
+        <div><h3>下饭</h3><p class="ji-line">一眼下一口饭</p></div>
+        <span class="ji-hint">翻 看 包 袱 底</span>
+      </div>
+      <div class="ji-face ji-back" id="ji-6-back">
+        <h4>下饭</h4>
+        <p class="ji-note"><span class="ji-lab">大意</span>兄弟俩吃午饭，问父亲拿什么下饭。父亲说：古人望梅止渴，你们望一望墙上挂的腌鱼，吃一口饭，就算下饭。小的忽然叫起来：哥哥多看了一眼！父亲说：</p>
+        <p class="ji-orig"><span class="ji-lab">原文</span><q>咸杀了他。</q></p>
+        <span class="ji-tag">出自 贪吝部 · 《下饭》</span>
+      </div>
+      <button class="ji-btn" type="button" aria-expanded="false" aria-controls="ji-6-back"><span class="sr-only">翻开《下饭》的包袱底</span></button>
+    </article>
+  </div>
+</section>
+
+<section class="craft" id="craft">
+  <div class="section-heading reveal">
+    <span class="section-index">卷四 · 笑之笔法</span>
+    <h2>它是怎么笑的</h2>
+    <p>四般笔法 · 笑遍众生</p>
+  </div>
+  <div class="craft-grid">
+    <div class="craft-card reveal"><span class="mark" aria-hidden="true">白</span><h3>白描速写</h3><p>三五句话勾出一个人，不写景、不铺陈，出场即入戏。《贪官》《活千年》连标点全文都不到七十字，省下的笔墨全用在那一句包袱上。</p></div>
+    <div class="craft-card reveal"><span class="mark" aria-hidden="true">抖</span><h3>一抖包袱</h3><p>前面句句铺垫，末一句才见光。《下饭》里，父亲让兄弟俩望着墙上的腌鱼下饭，直到那句「咸杀了他」才把包袱抖开。</p></div>
+    <div class="craft-card reveal"><span class="mark" aria-hidden="true">误</span><h3>张冠李戴</h3><p>误听、误认、误用，认认真真地办错事。《高才》里，小吏把「高才」听成了姓高的裁缝；《外太公》里，孩子把「犬」字认成了「太」字。错得越郑重，越是好笑。</p></div>
+    <div class="craft-card reveal"><span class="mark" aria-hidden="true">大</span><h3>以小见大</h3><p>一块肉、一条腌鱼、一局棋，市井的琐碎里照见世道人心。笑话从不讲道理，道理却自己找上门来。</p></div>
+  </div>
+  <p class="targets reveal">它笑的是<strong>迂腐的教官秀才、悭吝的守财奴、误人的庸医、凡心未泯的僧道、贪赃的官吏</strong>——众生百态，无一幸免；而笑到后来，往往连自己也一并笑在里面。</p>
+  <p class="craft-verdict reveal">引人发噱处，皆是世情。</p>
+</section>
+
+<section class="finale" id="finale">
+  <div class="finale-inner reveal">
+    <span class="section-index">卷终 · 收灯</span>
+    <h2>一笑置之</h2>
+    <p>清人灯下的笑声，如今听来依然耳熟。合上书，把那点不如意一并笑掉——灯还亮着，明天再来听一段。</p>
+    <a class="primary" href="#top">回到灯前 &nbsp; ↑</a>
+  </div>
+</section>
+</main>
+
+<div class="quip-toast" id="quip-toast" role="status" aria-live="polite"><span class="quip-text"></span><span class="from"></span></div>
+
+<p class="source">笑谈原文据<a href="https://zh.wikisource.org/wiki/%E7%AC%91%E6%9E%97%E5%BB%A3%E8%A8%98" target="_blank" rel="noopener noreferrer">维基文库《笑林广记》</a>（繁体转简体）；十二部名目与各部篇数亦据该本，作者署名「游戏主人，一说程世爵」、《笑府》为其基础之说，同见中文维基百科。「大意」为编者的白话概述，并非原文。书中荤笑话不少，本页未选。</p>
+
+<footer class="footer">
+  <span>笑林广记 · 灯下夜话</span>
+  <span>引人发噱处，皆是世情</span>
+  <span>笑 &nbsp; 一 &nbsp; 笑</span>
+</footer>
+
+<script>
+(function(){
+  /* ---------- 入场动画 ---------- */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* ---------- 翻卡：点按 / Enter / 空格（真按钮，键盘可用） ---------- */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.ji'));
+  function setFlip(card, on){
+    card.classList.toggle('on', on);
+    card.querySelector('.ji-btn').setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  cards.forEach(function(card){
+    var btn = card.querySelector('.ji-btn');
+    btn.addEventListener('click', function(){
+      var was = card.classList.contains('on');
+      cards.forEach(function(c){ setFlip(c, false); });
+      if (!was) setFlip(card, true);
+    });
+    btn.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && card.classList.contains('on')) setFlip(card, false);
+    });
+  });
+
+  /* ---------- 右侧导航高亮 ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.navlinks a'));
+  var targets = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var navIO = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (!e.isIntersecting) return;
+      var idx = targets.indexOf(e.target);
+      if (idx < 0) return;
+      links.forEach(function(l){ l.classList.remove('act'); });
+      links[idx].classList.add('act');
+    });
+  }, { threshold: 0, rootMargin: '-45% 0px -45% 0px' });
+  targets.forEach(function(sec){ if (sec) navIO.observe(sec); });
+
+  /* ---------- 抖个包袱 ---------- */
+  var quips = Array.prototype.map.call(document.querySelectorAll('.ji'), function(el){
+    return {
+      text: el.getAttribute('data-quip'),
+      from: el.querySelector('.ji-idx').textContent.replace('谈', '包袱 · ')
+    };
+  });
+  var toast = document.getElementById('quip-toast');
+  var toastText = toast.querySelector('.quip-text');
+  var toastFrom = toast.querySelector('.from');
+  var hideTimer = null;
+  var lastPick = -1;
+
+  document.getElementById('quip').addEventListener('click', function(){
+    var pick;
+    do { pick = Math.floor(Math.random() * quips.length); } while (quips.length > 1 && pick === lastPick);
+    lastPick = pick;
+    toastText.textContent = quips[pick].text;
+    toastFrom.textContent = quips[pick].from;
+    toast.classList.add('show');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(function(){ toast.classList.remove('show'); }, 3400);
+  });
+})();
+</script>
+</body></html>
