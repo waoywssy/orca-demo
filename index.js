@@ -34,6 +34,8 @@ const ROUTE_ALIASES = {
   '/journey-to-the-west': '/pages/journey-to-the-west/',
   '/journey-to-the-west/': '/pages/journey-to-the-west/',
   '/xiyou': '/pages/journey-to-the-west/',
+  '/xiaolin-guangji': '/pages/xiaolin-guangji/',
+  '/xiaolin-guangji/': '/pages/xiaolin-guangji/',
   '/dashboard': '/pages/dashboard/',
   '/dashboard/': '/pages/dashboard/',
 };
