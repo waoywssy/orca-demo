@@ -1412,17 +1412,37 @@
 
     const particles = Array.from({ length: 42 }, () => new Particle());
 
-    function animateParticles() {
-      ctx.clearRect(0, 0, width, height);
-      if (particleMode !== 'off') {
-        for (const p of particles) {
-          p.update();
-          p.draw();
-        }
+    let particleFrame = 0;
+    let lastParticleDraw = 0;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function animateParticles(now) {
+      particleFrame = 0;
+      if (document.hidden || particleMode === 'off' || reducedMotion) return;
+      if (now - lastParticleDraw < 32) {
+        particleFrame = requestAnimationFrame(animateParticles);
+        return;
       }
-      requestAnimationFrame(animateParticles);
+      lastParticleDraw = now;
+      ctx.clearRect(0, 0, width, height);
+      for (const p of particles) {
+        p.update();
+        p.draw();
+      }
+      particleFrame = requestAnimationFrame(animateParticles);
     }
-    animateParticles();
+
+    function syncParticles() {
+      if (particleFrame) cancelAnimationFrame(particleFrame);
+      particleFrame = 0;
+      if (particleMode === 'off' || reducedMotion) ctx.clearRect(0, 0, width, height);
+      if (!document.hidden && particleMode !== 'off' && !reducedMotion) {
+        lastParticleDraw = 0;
+        particleFrame = requestAnimationFrame(animateParticles);
+      }
+    }
+    document.addEventListener('visibilitychange', syncParticles);
+    syncParticles();
 
     particleBtn.addEventListener('click', () => {
       if (particleMode === 'petal') {
@@ -1438,6 +1458,7 @@
         particleBtn.textContent = '落花';
         particleBtn.classList.add('active');
       }
+      syncParticles();
     });
 
     // =========================================================

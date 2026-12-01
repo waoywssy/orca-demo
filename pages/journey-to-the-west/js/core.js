@@ -47,20 +47,35 @@
   addEventListener('load', measure);
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body);
   const progEl = document.getElementById('progress');
-  let last = performance.now(), lastY = scrollY, scrolled = false;
-  (function tick(now) {
+  let last = performance.now(), lastY = scrollY, scrolled = false, shownProgress = -1;
+  let frameId = 0;
+  function tick(now) {
     const dt = Math.min(0.05, (now - last) / 1000) || 0.016;
     last = now;
     S.y = scrollY;
     S.p = C.clamp(S.y / S.max, 0, 1);
     S.v = C.damp(S.v, (S.y - lastY) / dt, 12, dt);
     lastY = S.y;
-    if (progEl) progEl.style.transform = 'scaleX(' + S.p.toFixed(4) + ')';   // 只动 transform：不触发样式继承与重排
+    const progress = Math.round(S.p * 10000);
+    if (progEl && progress !== shownProgress) {
+      shownProgress = progress;
+      progEl.style.transform = 'scaleX(' + progress / 10000 + ')';
+    }
     const sc = S.y > 80;
     if (sc !== scrolled) { scrolled = sc; doc.classList.toggle('is-scrolled', sc); }
     for (let i = 0; i < subs.length; i++) subs[i](dt, now / 1000);
-    requestAnimationFrame(tick);
-  })(last);
+    frameId = requestAnimationFrame(tick);
+  }
+  function syncFrames() {
+    if (frameId) cancelAnimationFrame(frameId);
+    frameId = 0;
+    if (document.hidden) return;
+    last = performance.now();
+    lastY = scrollY;
+    frameId = requestAnimationFrame(tick);
+  }
+  document.addEventListener('visibilitychange', syncFrames);
+  syncFrames();
 
   /* ---- 入场显现 ---- */
   const io = new IntersectionObserver(function (es) {
@@ -201,12 +216,16 @@
   (function nav() {
     const links = C.$$('#staff a[data-sec]'), fill = C.$('#staffFill');
     const secs = links.map(function (a) { return document.getElementById(a.dataset.sec); });
-    let tops = [], shown = -1;
+    let tops = [], shown = -1, shownFill = -1;
     const layout = function () { const y = scrollY; tops = secs.map(function (s) { return s ? s.getBoundingClientRect().top + y : 1e9; }); };
     layout(); addEventListener('load', layout); addEventListener('resize', layout);
     if ('ResizeObserver' in window) new ResizeObserver(layout).observe(document.body);
     C.frame(function () {
-      if (fill) fill.style.transform = 'scaleY(' + S.p.toFixed(4) + ')';
+      const progress = Math.round(S.p * 10000);
+      if (fill && progress !== shownFill) {
+        shownFill = progress;
+        fill.style.transform = 'scaleY(' + progress / 10000 + ')';
+      }
       let cur = 0;
       for (let i = 0; i < tops.length; i++) if (tops[i] - S.y <= innerHeight * 0.45) cur = i;   // 用缓存的位置，不在帧内读布局
       if (cur !== shown) { shown = cur; links.forEach(function (a, i) { a.classList.toggle('is-on', i === cur); }); }

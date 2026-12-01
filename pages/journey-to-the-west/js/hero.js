@@ -95,7 +95,7 @@
     const mouse = { x: -999, y: -999 };
 
     function build() {
-      const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+      const r = cv.getBoundingClientRect(), dpr = Math.min(1.5, devicePixelRatio || 1);
       W = Math.round(r.width); H = Math.round(r.height);
       if (!W || !H) return;
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -123,7 +123,7 @@
       if ('filter' in gl) gl.filter = 'blur(' + Math.round(fs * 0.07) + 'px)';
       paint(gl, '#ff8a2b');
 
-      const LIM = (navigator.hardwareConcurrency || 8) <= 4 ? 6500 : 11000;
+      const LIM = (navigator.hardwareConcurrency || 8) <= 4 ? 3500 : 6000;
       let step = 3, pts;
       do {
         pts = [];

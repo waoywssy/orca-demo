@@ -56,13 +56,13 @@ body::before{
   position:absolute;left:70%;top:16%;width:min(34vw,420px);aspect-ratio:1;border-radius:50%;
   transform:translate(-50%,-50%);z-index:1;
   background:radial-gradient(circle at 50% 50%, rgba(196,58,32,.55), rgba(150,32,18,.22) 55%, transparent 72%);
-  filter:blur(14px);animation:breathe 11s ease-in-out infinite;
+  animation:breathe 11s ease-in-out infinite;
 }
 @keyframes breathe{50%{opacity:.62;transform:translate(-50%,-50%) scale(1.07)}}
 .mount{position:absolute;left:0;right:0;bottom:0;width:100%;height:64%;z-index:2;pointer-events:none}
 .mount svg{width:100%;height:100%;display:block}
 .smoke{
-  position:absolute;z-index:2;width:70vw;height:70vw;border-radius:50%;filter:blur(70px);
+  position:absolute;z-index:2;width:70vw;height:70vw;border-radius:50%;
   background:radial-gradient(circle,rgba(120,60,30,.16),transparent 68%);pointer-events:none;
 }
 .smoke.a{left:-18vw;top:6%;animation:drift 28s ease-in-out infinite}
